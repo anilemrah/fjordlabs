@@ -1,0 +1,254 @@
+---
+// Christmas decorations for the home page hero: string lights along the top,
+// light snowfall and, on wide screens, baubles and a red paper Advent star.
+// They show from 1 December to 13 January (Tjugondag Knut, when Swedes take
+// Christmas down), checked against the visitor's own date, so they come down
+// without a rebuild.
+
+const TILE = 96;
+const TILES = 28;
+const bulbColors = ["#E0473E", "#F2B33D", "#3FA66B", "#3D8BD9"];
+
+// One sag of wire per tile: a quadratic curve from (0,6) via (48,22) to (96,6),
+// with three bulbs hanging square to the wire.
+const bulbs = Array.from({ length: TILES }, (_, tile) =>
+  [1 / 6, 1 / 2, 5 / 6].map((t, k) => {
+    const x = tile * TILE + TILE * t;
+    const y = 6 * (1 - t) ** 2 + 44 * (1 - t) * t + 6 * t ** 2;
+    const slope = (-12 * (1 - t) + 44 * (1 - 2 * t) + 12 * t) / TILE;
+    const i = tile * 3 + k;
+    return {
+      x,
+      y,
+      angle: (Math.atan(slope) * 180) / Math.PI,
+      color: bulbColors[i % bulbColors.length],
+      delay: -((i * 0.73) % 2.4).toFixed(2),
+    };
+  })
+).flat();
+const wire = Array.from(
+  { length: TILES },
+  (_, tile) => `M${tile * TILE} 6 Q${tile * TILE + 48} 22 ${tile * TILE + TILE} 6`
+).join(" ");
+
+// Deterministic "random" so every build places the snow the same way.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const flakes = Array.from({ length: 36 }, () => ({
+  left: (rand() * 100).toFixed(1),
+  size: Math.round(10 + rand() * 12),
+  duration: (11 + rand() * 9).toFixed(1),
+  delay: (-rand() * 20).toFixed(1),
+  drift: Math.round(-30 + rand() * 60),
+  opacity: (0.35 + rand() * 0.4).toFixed(2),
+  start: (rand() * 100).toFixed(1),
+}));
+
+// "narrow": one bauble and a small star in the hero's top corners, above the text.
+// "wide": a fuller set in the side margins, only where the margins have room.
+const hangers = [
+  { where: "narrow", kind: "bauble", side: "left", offset: 14, length: 22, size: 22, color: "#B3262E", delay: 0 },
+  { where: "narrow", kind: "star", side: "right", offset: 10, length: 14, size: 40, delay: -0.4 },
+  { where: "wide", kind: "bauble", side: "left", offset: 20, length: 70, size: 30, color: "#B3262E", delay: 0 },
+  { where: "wide", kind: "bauble", side: "left", offset: 56, length: 130, size: 26, color: "#2D5A4C", delay: -1.6 },
+  { where: "wide", kind: "bauble", side: "left", offset: 92, length: 200, size: 22, color: "#D9A441", delay: -0.8 },
+  { where: "wide", kind: "bauble", side: "right", offset: 92, length: 150, size: 24, color: "#2D5A4C", delay: -2.1 },
+  { where: "wide", kind: "star", side: "right", offset: 16, length: 40, size: 64, delay: -0.4 },
+];
+---
+
+<script is:inline>
+  (function () {
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    if (m === 11 || (m === 0 && day <= 13)) document.documentElement.classList.add("xmas");
+  })();
+</script>
+
+<div class="xmas-decor" aria-hidden="true">
+  <!-- Snow, behind the hero content -->
+  <div class="snow">
+    {
+      flakes.map((f) => (
+        <svg
+          class="flake"
+          viewBox="-12 -12 24 24"
+          width={f.size}
+          height={f.size}
+          style={`left:${f.left}%;--start:${f.start}%;--drift:${f.drift}px;opacity:${f.opacity};animation-duration:${f.duration}s;animation-delay:${f.delay}s`}
+        >
+          <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
+            {[0, 60, 120].map((a) => (
+              <g transform={`rotate(${a})`}>
+                <path d="M0 -10V10M0 -6l-3 -3M0 -6l3 -3M0 6l-3 3M0 6l3 3" />
+              </g>
+            ))}
+          </g>
+        </svg>
+      ))
+    }
+  </div>
+
+  <!-- String lights along the top, like lights on the eaves -->
+  <svg
+    class="lights"
+    width={TILE * TILES}
+    height="44"
+    viewBox={`0 0 ${TILE * TILES} 44`}
+  >
+    <path d={wire} fill="none" stroke="#2F3B32" stroke-width="1.6" />
+    {
+      bulbs.map((b) => (
+        <g transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.angle.toFixed(1)})`}>
+          <rect x="-2.6" y="-1" width="5.2" height="5.5" rx="1" fill="#2F3B32" />
+          <ellipse
+            class="bulb"
+            cx="0"
+            cy="10.5"
+            rx="3.8"
+            ry="6.2"
+            style={`color:${b.color};fill:${b.color};animation-delay:${b.delay}s`}
+          />
+        </g>
+      ))
+    }
+  </svg>
+
+  <svg width="0" height="0" class="absolute">
+    <symbol id="xmas-bauble" viewBox="0 0 30 36">
+      <rect x="11" y="0" width="8" height="6" rx="1.5" fill="#C9A14A" />
+      <circle cx="15" cy="21" r="14" fill="currentColor" />
+      <path d="M7 15a10 10 0 0 1 7-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M2 23c8 3 18 3 26 0" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none" />
+    </symbol>
+    <symbol id="xmas-star" viewBox="-32 -32 64 64">
+      <path
+        d="M0 -30L8.2 -11.3 28.5 -9.3 13.3 4.3 17.6 24.3 0 14 -17.6 24.3 -13.3 4.3 -28.5 -9.3 -8.2 -11.3Z"
+        fill="#B3262E"
+        stroke="#8E1C23"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      />
+      <g fill="#FFD27A" class="star-glow">
+        <circle cx="0" cy="-2" r="4.5" />
+        <circle cx="0" cy="-17" r="1.8" />
+        <circle cx="-14" cy="-6" r="1.8" />
+        <circle cx="14" cy="-6" r="1.8" />
+        <circle cx="-9" cy="12" r="1.8" />
+        <circle cx="9" cy="12" r="1.8" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Baubles and a red paper Advent star, the kind Swedes hang in every window -->
+  {
+    hangers.map((h) => (
+      <div
+        class={`hang ${h.where}`}
+        style={`${h.side}:${h.offset}px;--len:${h.length}px;animation-delay:${h.delay}s`}
+      >
+        <span class="cord" />
+        {h.kind === "star" ? (
+          <>
+            <svg width={h.size} height={h.size}><use href="#xmas-star" width="100%" height="100%" /></svg>
+            <span class="tassel" style={`height:${Math.round(h.size * 0.4)}px`} />
+          </>
+        ) : (
+          <svg width={h.size} height={Math.round(h.size * 1.2)} style={`color:${h.color}`}>
+            <use href="#xmas-bauble" width="100%" height="100%" />
+          </svg>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .xmas-decor {
+    display: none;
+  }
+  :global(html.xmas) .xmas-decor {
+    display: block;
+  }
+
+  .lights {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: none;
+    pointer-events: none;
+  }
+  .bulb {
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+    50% { opacity: 0.5; filter: none; }
+  }
+
+  .snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .flake {
+    position: absolute;
+    top: -4%;
+    color: #8FAAC0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { top: -4%; transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(var(--drift)) rotate(90deg); }
+    to { top: 104%; transform: translateX(0) rotate(180deg); }
+  }
+
+  .hang {
+    display: none;
+    position: absolute;
+    top: 8px;
+    transform-origin: top center;
+    animation: swing 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hang.narrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  /* The hero content is 72rem wide; from 1400px the side margins fit the full set. */
+  @media (min-width: 1400px) {
+    .hang.narrow { display: none; }
+    .hang.wide { display: flex; flex-direction: column; align-items: center; }
+  }
+  .cord {
+    display: block;
+    width: 1.5px;
+    height: var(--len);
+    background: #2F3B32;
+    opacity: 0.6;
+  }
+  .tassel {
+    display: block;
+    width: 2px;
+    margin-top: -4px;
+    background: repeating-linear-gradient(#B3262E 0 3px, #8E1C23 3px 5px);
+  }
+  .star-glow {
+    animation: glow 3.2s ease-in-out infinite;
+  }
+  @keyframes swing {
+    0%, 100% { transform: rotate(2.5deg); }
+    50% { transform: rotate(-2.5deg); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bulb, .star-glow, .hang { animation: none; }
+    .flake { animation: none; top: var(--start); }
+  }
+</style>
