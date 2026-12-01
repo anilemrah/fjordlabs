@@ -23,6 +23,8 @@ export interface App {
   websitePitch?: string;
   supportUrl?: string;
   privacyUrl?: string;
+  /** Optional picture behind the screenshots on the app's card (e.g. a flag). */
+  cardBackground?: string;
   /** App Store marketing screenshots — captions are baked into the images. */
   screenshots: string[];
   features: { icon: string; title: string; text: string }[];
@@ -340,6 +342,90 @@ export const apps: App[] = [
       {
         q: "Is it only for long-term couples?",
         a: "No. The decks run from first-date light to deep, and there's a Long Distance deck for couples who are apart.",
+      },
+    ],
+  },
+  {
+    slug: "gustafs-journey",
+    name: "Gustaf's Journey",
+    fullName: "Gustaf's Journey: Word Game",
+    tagline: "A cozy crossword game with a life story, from Lake Siljan to Minnesota.",
+    headline: "A word game with a story worth finishing.",
+    intro: [
+      "Gustaf is eighty years old and lives in Mora, Minnesota. One autumn day a little chanterelle called Kantis wakes up at his feet and asks: \"Do you remember, Gustaf?\" Every level of the game is one of his memories, from a childhood by Lake Siljan in Sweden to the long crossing to America in 1891.",
+      "Swipe or tap the letters to fill the crossword, learn a Swedish word in every level, and read short, sourced history cards about the real places on each map. Big letters, no timers and no rush: it was made with older players in mind.",
+    ],
+    group: "everyday",
+    category: "Word game",
+    schemaCategory: "GameApplication",
+    icon: "/images/apps/gustafs-journey.png",
+    accent: "#2A8176",
+    platform: "iPhone & iPad",
+    appStoreId: "6825813658",
+    website: "https://gustafsjourney.com",
+    websitePitch:
+      "gustafsjourney.com has the story behind the game: 94 Swedish words from the levels, Swedish Christmas traditions from Lucia to Saint Knut's Day, the story of the two Moras, and the history of Swedish emigration to Minnesota, with real photos from the time.",
+    supportUrl: "https://gustafsjourney.com/support/",
+    privacyUrl: "https://gustafsjourney.com/privacy/",
+    isNew: true,
+    cardBackground: "/images/apps/gustafs-journey/flag-us.svg",
+    screenshots: shots("gustafs-journey", 8),
+    features: [
+      {
+        icon: "📖",
+        title: "A life story",
+        text: "380 story levels in 13 chapters follow Gustaf from Dalarna to Stockholm, Småland, the Atlantic and a new Mora in Minnesota.",
+      },
+      {
+        icon: "🇸🇪",
+        title: "A Swedish word every level",
+        text: "Each level opens with a short memory and a Swedish word to collect, from fäbod to fika.",
+      },
+      {
+        icon: "🗺️",
+        title: "Real places, real history",
+        text: "Illustrated maps with \"Did you know?\" cards about the real places, each fact checked against sources.",
+      },
+      {
+        icon: "🕯️",
+        title: "A journey every month",
+        text: "Lucia, Christmas, the Vasaloppet ski race, Midsummer and the crayfish party, each with its own map and story.",
+      },
+      {
+        icon: "🍞",
+        title: "Gustaf's Cookbook",
+        text: "The Swedish dishes from the story, from crispbread and saffron buns to Småland cheesecake.",
+      },
+      {
+        icon: "👓",
+        title: "Easy on the eyes",
+        text: "Big letters and three text sizes, swipe or tap, no timers, and a daily puzzle with a streak that forgives a missed day.",
+      },
+    ],
+    pricing: {
+      summary: "Free to play, optional Pro subscription",
+      free: ["Every chapter, side trip and monthly journey", "A daily puzzle", "Short ads between some levels"],
+      paidName: "Gustaf's Journey Pro",
+      paid: ["No ads between levels", "3 free hints every day"],
+    },
+    facts: [
+      { label: "Platform", value: "iPhone & iPad" },
+      { label: "Levels", value: "380 + side trips and events" },
+      { label: "Language", value: "English, with Swedish words" },
+      { label: "Made for", value: "Players of every age" },
+    ],
+    faq: [
+      {
+        q: "Do I need to know Swedish?",
+        a: "No. The puzzles are in English. Each level also teaches one Swedish word, with its meaning, just for fun.",
+      },
+      {
+        q: "Is the story true?",
+        a: "Gustaf and his family are made up, but the places and the history around them are real, and every fact on the history cards is checked against sources.",
+      },
+      {
+        q: "Is it free?",
+        a: "Yes. Every chapter is free to play, with short ads between some levels. Gustaf's Journey Pro is an optional subscription that removes those ads and adds 3 free hints a day.",
       },
     ],
   },

@@ -20,6 +20,16 @@ const workshopPhotoAlt =
 //   badge — optional pill shown in place of the chevron ("Soon", "Web", …)
 const apps = [
   {
+    name: "Gustaf's Journey",
+    tagline: "Our newest game! A cozy crossword with a life story, from a Swedish lake to Minnesota.",
+    icon: "/images/apps/gustafs-journey.png",
+    // ct= tags QR-insert installs as their own campaign in App Store Connect
+    url: "https://apps.apple.com/app/apple-store/id6825813658?pt=121666913&ct=fjordlabs-thanks&mt=8",
+    badge: "New",
+    // Most buyers are American, and Gustaf's story ends in Minnesota
+    background: "/images/apps/gustafs-journey/flag-us.svg",
+  },
+  {
     name: "Game Night: Party Games",
     tagline: "Party games for your table, a lot of games in one app!",
     icon: "/images/apps/game-night.png",
@@ -207,20 +217,28 @@ const apps = [
             const linkProps = app.url
               ? { href: app.url, target: "_blank", rel: "noopener" }
               : {};
+            const bg = app.background;
             return (
               <Tag
                 {...linkProps}
-                class={`flex items-center gap-4 bg-white rounded-2xl border border-bark/10 p-4 transition-colors ${app.url ? "hover:border-clay/30" : ""}`}
+                class={`relative overflow-hidden flex items-center gap-4 rounded-2xl p-4 transition-colors ${bg ? "shadow-md" : "bg-white border border-bark/10"} ${app.url ? "hover:border-clay/30" : ""}`}
               >
+                {bg && (
+                  <img
+                    src={bg}
+                    alt=""
+                    class="absolute inset-0 w-full h-full object-cover object-left-top"
+                  />
+                )}
                 <img
                   src={app.icon}
                   alt=""
                   loading="lazy"
                   width="56"
                   height="56"
-                  class={`w-14 h-14 rounded-[22%] shrink-0 border border-bark/5 ${app.url ? "" : "opacity-60"}`}
+                  class={`relative w-14 h-14 rounded-[22%] shrink-0 ${bg ? "ring-2 ring-white shadow-lg" : "border border-bark/5"} ${app.url ? "" : "opacity-60"}`}
                 />
-                <span class="min-w-0 flex-1">
+                <span class={`relative min-w-0 flex-1 ${bg ? "bg-white/90 backdrop-blur-sm rounded-xl px-3 py-2 shadow-sm" : ""}`}>
                   <span class="block font-heading font-bold text-bark">
                     {app.name}
                   </span>
@@ -229,7 +247,7 @@ const apps = [
                   </span>
                 </span>
                 {app.badge ? (
-                  <span class="shrink-0 px-2.5 py-1 bg-forest/10 text-forest text-[10px] font-bold rounded-full uppercase tracking-wider">
+                  <span class={`relative shrink-0 px-2.5 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider ${bg ? "bg-white text-[#B22234] shadow-sm" : "bg-forest/10 text-forest"}`}>
                     {app.badge}
                   </span>
                 ) : (

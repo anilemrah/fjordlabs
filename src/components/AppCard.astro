@@ -19,6 +19,16 @@ const [first, second] = app.screenshots;
 >
   <div class={`tint relative h-52 overflow-hidden shrink-0 ${wide ? "md:h-auto md:w-2/5 md:min-h-[16rem]" : ""}`}>
     {
+      app.cardBackground && (
+        <img
+          src={app.cardBackground}
+          alt=""
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+      )
+    }
+    {
       first ? (
         <>
           <img
