@@ -13,7 +13,7 @@ import Step from "../../../components/Step.astro";
   gameTitle="Carcassonne"
   category="Rules"
   publishDate="2025-05-06"
-  updatedDate="2026-10-08"
+  updatedDate="2026-12-05"
 >
   <p>
     If there's one rule in Carcassonne that causes arguments, it's farmer scoring.
@@ -21,7 +21,7 @@ import Step from "../../../components/Step.astro";
     adjacent to a field? Let's clear it all up.
   </p>
 
-  <KeyTakeaway answer="Farmers score only at game end. Each farmer scores 3 points per completed city that touches their field. The player with the most farmers in a field scores — ties mean both score." />
+  <KeyTakeaway answer="Farmers score only at game end. The player with the most farmers in a field scores 3 points for every completed city that touches it, once, however many farmers they have there. Tied players each score the full amount." />
 
   <h2>The Key Concepts</h2>
 
@@ -29,7 +29,7 @@ import Step from "../../../components/Step.astro";
     <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-200">
       <div class="text-2xl mb-2">🌾</div>
       <h4 class="font-heading font-semibold text-sm text-emerald-800 mb-1">Fields</h4>
-      <p class="text-xs text-emerald-700/70">The green areas on tiles. Fields are separated by roads, cities, and tile edges. A field can span many tiles.</p>
+      <p class="text-xs text-emerald-700/70">The green areas on tiles. Fields are separated by roads, cities and the edge of the map. A field can run across many tiles.</p>
     </div>
     <div class="p-5 bg-blue-50 rounded-xl border border-blue-200">
       <div class="text-2xl mb-2">🧑‍🌾</div>
@@ -50,7 +50,7 @@ import Step from "../../../components/Step.astro";
     </Step>
 
     <Step number={2} title="Determine Field Boundaries">
-      A field is defined by roads, cities, and tile edges. Trace the green area your farmer is in — it may span many tiles. Everything connected without a road or city wall breaking it is one field.
+      A field is bounded by roads, cities and the edge of the map. Trace the green area your farmer is in — it may span many tiles. Everything connected without a road or city wall breaking it is one field.
     </Step>
 
     <Step number={3} title="Count Completed Cities Touching the Field">
