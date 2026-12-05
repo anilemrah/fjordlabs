@@ -6,103 +6,160 @@ import ComparisonTable from "../../../components/ComparisonTable.astro";
 ---
 
 <Article
-  title="Does the Robber Block Port Trading in Catan?"
-  description="One of the most debated rules in Catan — here's the definitive answer with official sources."
+  title="Does the Robber Block Port Trading in Catan? The Rule Explained"
+  description="No, the robber never blocks a harbour. What the robber does stop, how ports really work, when you can first use one, and the edge cases groups argue about."
   game="catan"
   gameTitle="Catan"
   category="Rules"
   product="catan-robber-upgrade"
   publishDate="2025-05-01"
+  updatedDate="2026-12-05"
 >
   <p>
-    You're mid-game, someone rolls a 7, and the robber lands on a hex that
-    connects to your port. Now you want to use that port for a 2:1 trade.
-    Can you?
+    Someone rolls a 7 and parks the robber on the hex next to your harbour. Now you want to make a 2:1 trade.
+    Can you? This comes up in almost every group, usually because the robber sits right beside the harbour
+    and looks like it's in the way.
   </p>
 
-  <KeyTakeaway answer="Yes, you can. The robber does NOT block port trading. It only blocks resource production from the hex it sits on." />
+  <KeyTakeaway answer="Yes, you can still trade. The robber doesn't block ports. It does exactly two things: the hex it sits on produces nothing, and the player who moved it steals one card. Harbours, bank trades, player trades and building all work as normal." />
 
-  <h2>What the Robber Actually Does</h2>
+  <h2>What the robber actually does</h2>
 
-  <p>According to the official Catan rules, the robber has exactly two effects:</p>
+  <p>The rulebook gives the robber two effects, and only two:</p>
 
   <div class="my-6 grid sm:grid-cols-2 gap-4">
     <div class="p-5 bg-red-50 rounded-xl border border-red-100">
       <div class="text-2xl mb-2">🚫</div>
-      <h4 class="font-heading font-semibold text-sm text-red-800 mb-1">Blocks Production</h4>
-      <p class="text-sm text-red-700/70">When the number on the robber's hex is rolled, no one with a settlement or city there gets resources.</p>
+      <h4 class="font-heading font-semibold text-sm text-red-800 mb-1">It blocks production</h4>
+      <p class="text-sm text-red-700/70">When the robber's hex number is rolled, nobody with a settlement or city on that hex collects anything from it.</p>
     </div>
     <div class="p-5 bg-red-50 rounded-xl border border-red-100">
       <div class="text-2xl mb-2">🤏</div>
-      <h4 class="font-heading font-semibold text-sm text-red-800 mb-1">Steal One Resource</h4>
-      <p class="text-sm text-red-700/70">The player who moved the robber takes one random card from any player adjacent to the robber's new hex.</p>
+      <h4 class="font-heading font-semibold text-sm text-red-800 mb-1">It lets the mover steal</h4>
+      <p class="text-sm text-red-700/70">The player who moved it takes one random resource card from a player with a settlement or city on that hex.</p>
     </div>
   </div>
 
-  <InfoBox type="rule" title="That's the Complete List">
-    The robber has no other effects. Ports, trading, building — everything else works normally regardless of where the robber sits.
-  </InfoBox>
-
-  <h2>Why This Confusion Exists</h2>
-
   <p>
-    The confusion comes from the physical board layout. Ports sit at the edge
-    of hexes, and when the robber is placed on a hex near a port, it <em>looks</em>
-    like it should block the port.
+    Everything else carries on. You can still trade with players, trade 4:1 with the bank, trade at your
+    harbours, build next to the robber's hex and upgrade a settlement there to a city. The only thing the
+    robber takes from you is the resource that hex would have produced.
   </p>
 
-  <p>
-    But mechanically, ports have no connection to hex tiles. A port is linked to
-    two specific intersection points (where you build settlements), not to any hex.
-  </p>
-
-  <InfoBox type="tip" title="Think of it This Way">
-    The robber intimidates your workers on the land, but your merchant ships at the port don't care about a bandit standing on a nearby hill. Different systems entirely.
-  </InfoBox>
-
-  <h2>What About the Pirate in Seafarers?</h2>
+  <h2>How harbours work</h2>
 
   <p>
-    If you're playing <strong>Catan: Seafarers</strong>, the pirate <em>can</em>
-    interfere with shipping routes — but even the pirate doesn't block port
-    trading. The pirate prevents you from building or moving ships adjacent to
-    its hex. Ports remain unaffected.
+    A harbour isn't attached to a hex. It belongs to the two intersections on the coast that its little piers
+    point at. Build a settlement or city on either one and you can use that harbour for the rest of the game,
+    on your own turn, as often as you like.
   </p>
 
-  <ComparisonTable title="Robber Effect Quick Reference">
-    <table class="w-full text-sm">
+  <ComparisonTable title="The three ways to trade with the bank">
+    <table>
       <thead>
         <tr>
-          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Situation</th>
-          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Effect</th>
+          <th>Trade</th>
+          <th>Rate</th>
+          <th>What you need</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="border-t border-bark/5">
-          <td class="p-3">Hex number rolled with robber on it</td>
-          <td class="p-3"><span class="text-red-600 font-semibold">❌ No resources</span></td>
-        </tr>
-        <tr class="border-t border-bark/5">
-          <td class="p-3">Port on a hex with the robber</td>
-          <td class="p-3"><span class="text-emerald-600 font-semibold">✅ Works normally</span></td>
-        </tr>
-        <tr class="border-t border-bark/5">
-          <td class="p-3">4:1 bank trade</td>
-          <td class="p-3"><span class="text-emerald-600 font-semibold">✅ Always available</span></td>
-        </tr>
-        <tr class="border-t border-bark/5">
-          <td class="p-3">2:1 or 3:1 port trade</td>
-          <td class="p-3"><span class="text-emerald-600 font-semibold">✅ Always available</span></td>
-        </tr>
-        <tr class="border-t border-bark/5">
-          <td class="p-3">Player-to-player trade</td>
-          <td class="p-3"><span class="text-emerald-600 font-semibold">✅ Always available</span></td>
-        </tr>
+        <tr><td><strong>Bank</strong></td><td>4 of one resource for 1 of any</td><td>Nothing. Always available</td></tr>
+        <tr><td><strong>Generic harbour</strong></td><td>3 of one resource for 1 of any</td><td>A settlement or city on a 3:1 harbour</td></tr>
+        <tr><td><strong>Special harbour</strong></td><td>2 of the named resource for 1 of any</td><td>A settlement or city on that resource's 2:1 harbour</td></tr>
       </tbody>
     </table>
   </ComparisonTable>
 
-  <InfoBox type="warning" title="Common House Rule Alert">
-    Some groups play that the robber blocks ports — this is NOT in the official rules. If your table has been playing this way, you've been making ports weaker than intended. Time for a rules reset!
+  <p>
+    The base game has nine harbours: four generic 3:1 harbours and one 2:1 harbour for each of the five
+    resources. Because they belong to intersections and not to hexes, nothing that happens on the land, the
+    robber included, switches them off.
+  </p>
+
+  <InfoBox type="rule" title="You only trade on your own turn">
+    Harbour and bank trades happen during your turn, after you roll. You can't use your harbour on someone
+    else's turn, and the robber has nothing to do with that.
   </InfoBox>
+
+  <h2>Why groups think the robber blocks ports</h2>
+
+  <p>
+    It's a board picture problem. Harbours sit on the coast right next to a land hex, so when the robber
+    lands there it looks as if it's standing on the harbour. Some groups also mix it up with the pirate from
+    Seafarers. The rulebook never links the robber to harbours, and the official reference for the robber
+    lists only production and stealing.
+  </p>
+
+  <InfoBox type="warning" title="A common house rule">
+    Some tables play that the robber closes nearby harbours. If yours does, that's a house rule, not the
+    official game. It makes harbours weaker and the robber stronger, which hurts the player who built toward
+    the coast. If you want to keep it, agree on it before the game starts.
+  </InfoBox>
+
+  <h2>Edge cases people ask about</h2>
+
+  <h3>Can I build a settlement next to the robber?</h3>
+  <p>
+    Yes. The robber doesn't stop building on any intersection around its hex, including the intersections of
+    a harbour. The new settlement just won't collect from that hex until the robber moves.
+  </p>
+
+  <h3>Can I use a harbour on the turn I build on it?</h3>
+  <p>
+    In the standard turn order you trade first and build after, so a harbour you build this turn is ready from
+    your next turn. Many groups play with trading and building combined into one phase, which the rules offer
+    as an option. Then you can trade at the harbour straight after building there.
+  </p>
+
+  <h3>Can the robber be placed on the sea or on a harbour?</h3>
+  <p>
+    No. In the base game the robber goes on a land hex, and it has to move to a different hex from the one it
+    was on. The desert counts, which is why moving it back there is the polite move when you don't want to
+    hit anyone.
+  </p>
+
+  <h3>So how can the robber hurt a harbour player?</h3>
+  <p>
+    Indirectly. A player with the wheat 2:1 harbour usually has a strong wheat hex feeding it. Put the robber on
+    that hex, and the harbour has nothing to trade. That's legal and often the best robber move against a
+    harbour strategy. Our <a href="/games/catan/what-happens-when-you-roll-7/">guide to rolling a 7</a> covers the
+    rest of the robber's rules.
+  </p>
+
+  <h3>What about Cities &amp; Knights and Seafarers?</h3>
+  <p>
+    In Cities &amp; Knights the robber stays in the desert until the barbarians attack for the first time, and it
+    still never blocks harbours once it's moving. In Seafarers the pirate blocks building and moving ships next
+    to its sea hex and lets its mover steal, but harbour trading works as usual.
+  </p>
+
+  <ComparisonTable title="Robber quick reference">
+    <table>
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>With the robber on the hex</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>The hex's number is rolled</td><td>❌ No resources from that hex</td></tr>
+        <tr><td>Harbour next to the hex</td><td>✅ Works normally</td></tr>
+        <tr><td>4:1 bank trade</td><td>✅ Always available</td></tr>
+        <tr><td>Trading with other players</td><td>✅ Always available</td></tr>
+        <tr><td>Building a road or settlement next to the hex</td><td>✅ Allowed</td></tr>
+        <tr><td>Upgrading a settlement on the hex to a city</td><td>✅ Allowed</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <h2>Harbour strategy, briefly</h2>
+  <p>
+    A 2:1 harbour is worth most when it matches a resource you produce a lot of. Two good brick hexes and the
+    brick harbour turn every spare brick into whatever you're missing. A 3:1 harbour is a safer early pick if you
+    don't yet know what you'll have too much of. For where to start, see our
+    <a href="/games/catan/settlement-placement-strategy/">settlement placement strategy</a>, and if you want a
+    board where the harbours aren't in the same place every game, our free
+    <a href="/games/catan/catan-board-generator/">Catan board generator</a> shuffles them for you.
+  </p>
 </Article>

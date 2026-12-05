@@ -4,73 +4,138 @@ import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
 import StepList from "../../../components/StepList.astro";
 import Step from "../../../components/Step.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
+import GiftPick from "../../../components/GiftPick.astro";
 ---
 
 <Article
   title="How to Set Up Wingspan in Under 5 Minutes"
-  description="Organize your bird cards, food tokens, and player mats for lightning-fast setup."
+  description="Wingspan setup in order: the shared pieces, what each player gets, the starting-hand rule new players get wrong, and storage habits that make setup take five minutes."
   game="wingspan"
   gameTitle="Wingspan"
   category="Guide"
   product="wingspan-food-tokens"
   publishDate="2025-05-06"
+  updatedDate="2026-12-05"
 >
   <p>
-    Wingspan has a lot of components — bird cards, food tokens, eggs, player mats,
-    a dice tower birdfeeder, bonus cards, round goals. Setup can drag if you're not
-    organized.
+    Wingspan has a lot in the box: 170 bird cards, bonus cards, goal tiles, a birdfeeder dice tower, eggs, food
+    and a mat for every player. Set up from a messy box and it takes fifteen minutes. Set up in the right order
+    from a sorted box and it takes five. Here's the order, and what to do at the end of a game so the next setup
+    is quick.
   </p>
 
-  <KeyTakeaway answer="Pre-sorting bird cards and using separate bags for each component type cuts setup from 10+ minutes to under 5." />
+  <KeyTakeaway answer="Set out the goal board with four random goals, roll the five dice into the birdfeeder, and turn three birds face up in the tray. Then give each player a mat, 8 action cubes, 2 bonus cards, 5 birds and 5 food (one of each type). Everyone keeps any number of birds and discards one food for each bird they keep, then keeps one bonus card." />
 
-  <StepList title="The 6-Step Setup Speedrun">
-    <Step number={1} title="Player Mats + Action Cubes" time="30 sec">
-      Each player takes a mat and 8 action cubes. If using Oceania mats (recommended), use the teal side for the standard game.
+  <h2>Shared setup</h2>
+
+  <StepList title="The middle of the table">
+    <Step number={1} title="Goal board and round goals" time="45 sec">
+      Choose a side of the goal board. On the green side, players are ranked on each goal and the top places score
+      most. On the blue side, you score a point for each item up to five, which is gentler for new players. Put a
+      random goal tile on each of the four round spaces.
     </Step>
 
-    <Step number={2} title="Birdfeeder + Food Dice" time="15 sec">
-      Place the dice tower in the center. Roll all 5 food dice into it. Done — the birdfeeder is ready.
+    <Step number={2} title="Birdfeeder" time="15 sec">
+      Roll all five food dice into the dice tower. Whatever lands in the tray is the food on offer.
     </Step>
 
-    <Step number={3} title="Bird Card Tray" time="45 sec">
-      Shuffle the bird deck. Place it face-down. Flip 3 cards face-up into the tray. If you store the deck pre-shuffled (do this at teardown), this is 15 seconds.
+    <Step number={3} title="Bird deck and tray" time="30 sec">
+      Put the shuffled bird deck next to the bird tray and turn three cards face up into it. If you shuffled the
+      deck when you packed up last time, this takes seconds.
     </Step>
 
-    <Step number={4} title="Eggs + Food Tokens" time="30 sec">
-      Place the egg supply in a central bowl. Set out food tokens by type. Using 3D-printed food tokens instead of the cardboard dice makes this instant — they're pre-sorted by shape.
-    </Step>
-
-    <Step number={5} title="Round Goals + Bonus Cards" time="45 sec">
-      Place the 4 round goal tiles on the goal board (random or predetermined). Deal 2 bonus cards to each player — they'll keep one.
-    </Step>
-
-    <Step number={6} title="Starting Hand" time="60 sec">
-      Deal 5 bird cards to each player. Each player also gets 5 food tokens (1 of each type). Players simultaneously choose which birds and food to keep — total birds + food must equal 5.
+    <Step number={4} title="Supply" time="30 sec">
+      Put the eggs, food tokens and bonus card deck within reach of everyone. Give the first player token to
+      whoever starts.
     </Step>
   </StepList>
 
-  <InfoBox type="tip" title="The #1 Time Saver">
-    At the end of each game, shuffle the bird card deck and bag it. That single habit saves 2+ minutes at next setup because the Wingspan deck is 170+ cards and takes forever to shuffle cold.
+  <h2>What each player gets</h2>
+
+  <ComparisonTable title="Per player">
+    <table>
+      <thead>
+        <tr>
+          <th>Piece</th>
+          <th>How many</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Player mat</strong></td><td>1</td><td>Forest, grassland and wetland rows</td></tr>
+        <tr><td><strong>Action cubes</strong></td><td>8</td><td>You use 8, 7, 6 and 5 of them in rounds 1 to 4</td></tr>
+        <tr><td><strong>Bird cards</strong></td><td>5</td><td>Your starting choice</td></tr>
+        <tr><td><strong>Food tokens</strong></td><td>5</td><td>One of each: invertebrate, seed, fish, fruit, rodent</td></tr>
+        <tr><td><strong>Bonus cards</strong></td><td>2</td><td>Keep one, discard the other</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <h2>The starting hand: the rule new players get wrong</h2>
+
+  <p>
+    You start with 5 birds and 5 food, and you keep a total of five. For every bird you keep, you discard one
+    food token. Keep 3 birds and you keep 2 food. Keep all 5 birds and you start with no food at all.
+  </p>
+
+  <p>
+    The most common mistake is keeping all the birds and all the food. The second most common is keeping birds
+    you can't afford. A good opening hand is two or three cheap birds whose food you're holding, ideally one that
+    gives you food or cards when its row is used. Pick your bonus card at the same time: if one rewards birds you
+    already hold, keep that one.
+  </p>
+
+  <InfoBox type="tip" title="Choose at the same time">
+    Everyone picks their birds, food and bonus card at once and then reveals. Doing it in turn order is what makes
+    setup drag at a full table.
   </InfoBox>
 
-  <h2>Storage Tips for Instant Setup</h2>
+  <h2>First-turn rules worth reminding everyone of</h2>
+
+  <ul>
+    <li><strong>The tray refills at the end of a turn,</strong> not straight after someone takes a bird.</li>
+    <li><strong>If every die left in the birdfeeder shows the same face,</strong> you may reroll them all before taking food. If it's empty, roll all five again.</li>
+    <li><strong>Playing a bird in column 2 or beyond costs eggs,</strong> shown at the top of each column on your mat.</li>
+    <li><strong>A round ends when everyone has used their cubes.</strong> Each player marks their round-goal score with one of their cubes on the goal board, which is why you have one cube fewer each round. Then clear the bird tray, refill it, and pass the first player token to the left.</li>
+  </ul>
+
+  <p>
+    For how the food dice work in detail, see <a href="/games/wingspan/how-does-birdfeeder-work/">how the birdfeeder works</a>.
+  </p>
+
+  <h2>Pack up for a fast next game</h2>
 
   <div class="my-6 grid sm:grid-cols-2 gap-4">
     <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-      <div class="text-lg mb-1">🎲</div>
-      <p class="text-sm text-emerald-800">Keep the 5 food dice in the birdfeeder tower between games — just roll on setup</p>
-    </div>
-    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-      <div class="text-lg mb-1">🥚</div>
-      <p class="text-sm text-emerald-800">Store eggs in a single ziplock — they're all identical, no sorting needed</p>
-    </div>
-    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <div class="text-lg mb-1">🃏</div>
-      <p class="text-sm text-emerald-800">Shuffle the bird deck at teardown, not at setup (less annoying when you're eager to play)</p>
+      <p class="text-sm text-emerald-800">Shuffle the bird deck when you pack up, not when you set up. 170 cards take a while, and it's less annoying when nobody is waiting to play.</p>
+    </div>
+    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+      <div class="text-lg mb-1">🎲</div>
+      <p class="text-sm text-emerald-800">Leave the five dice inside the birdfeeder. Setup is then just tipping it over.</p>
+    </div>
+    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+      <div class="text-lg mb-1">🪱</div>
+      <p class="text-sm text-emerald-800">Sort the food by type before it goes in the box. Food that's already sorted is the biggest single saving.</p>
     </div>
     <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <div class="text-lg mb-1">📦</div>
-      <p class="text-sm text-emerald-800">Use the original insert or an organizer — Wingspan's box is well-designed for component separation</p>
+      <p class="text-sm text-emerald-800">Pre-pack a player kit: mat, 8 cubes and nothing else, so each player can grab theirs.</p>
     </div>
   </div>
+
+  <GiftPick
+    slug="wingspan-player-tray"
+    label="Our setup shortcut"
+    note="A tray for each player that keeps food, eggs and cards apart during the game, and packs back into the box already sorted."
+  />
+
+  <h2>Setup with expansions</h2>
+  <p>
+    The European, Oceania and Asia expansions add birds that you simply shuffle into the main deck, plus some extra
+    bonus cards and goals. Oceania also brings nectar, a new food type, and replacement player mats, so check which
+    mats you're using before you deal. Our <a href="/games/wingspan/best-expansions/">expansion guide</a> explains what
+    each one changes.
+  </p>
 </Article>

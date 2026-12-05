@@ -2,121 +2,195 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
 ---
 
 <Article
   title="Wingspan Engine Building Guide: How to Chain Bird Powers"
-  description="Build combos that snowball through all four rounds for maximum points."
+  description="How a Wingspan row activates, which habitat to build first, the power colours, a round-by-round plan, and the combos that turn five actions into a big final round."
   game="wingspan"
   gameTitle="Wingspan"
   category="Strategy"
   product="wingspan-food-tokens"
   publishDate="2025-05-06"
+  updatedDate="2026-12-05"
 >
   <p>
-    Wingspan is an engine-building game at heart. The birds you play early
-    determine how powerful your turns become later. A well-built engine
-    generates food, cards, and eggs almost automatically.
+    Wingspan is an engine-building game at heart. The birds you play early decide how strong your turns are later:
+    a good engine turns one action into food, cards, eggs and points from four or five birds at once. A weak one
+    leaves you with five actions in the last round and nothing to do with them. Here's how engines work and how to
+    build one.
   </p>
 
-  <KeyTakeaway answer="Focus rounds 1–2 on building your engine (food + card generation). Rounds 3–4 are for laying eggs and cashing in points." />
+  <KeyTakeaway answer="Use rounds 1 and 2 to play birds with brown powers in one or two rows, so each action triggers several of them. Pick the row that matches what you'll need most: food in the forest, eggs in the grassland, cards in the wetland. In rounds 3 and 4, stop building and use those rows to lay eggs, tuck cards and score." />
 
-  <h2>The Three Habitats = Three Engines</h2>
+  <h2>How a row activates</h2>
+
+  <p>
+    When you take a habitat action, you put your cube on the leftmost empty space in that row and take the benefit
+    printed there. Then you move the cube left across your birds, and each bird with a <strong>brown</strong> power
+    may use it, from right to left. That's the whole engine: the more brown-power birds in a row, the more you get
+    every time you use it. The printed benefit also grows as the row fills, so even birds without a power make
+    their row stronger.
+  </p>
+
+  <InfoBox type="rule" title="Every brown power is optional">
+    You can skip any power when the row activates. That matters for birds that ask you to discard something: you're
+    never forced to pay.
+  </InfoBox>
+
+  <h2>The three habitats are three engines</h2>
 
   <div class="my-6 grid sm:grid-cols-3 gap-4">
     <div class="p-5 bg-green-50 rounded-xl border border-green-200">
       <div class="text-2xl mb-2">🌲</div>
-      <h4 class="font-heading font-semibold text-sm text-green-800 mb-1">Forest — Food</h4>
-      <p class="text-xs text-green-700/70">Gain food from the birdfeeder. Brown powers here often generate bonus food or let you cache food on birds.</p>
-    </div>
-    <div class="p-5 bg-sky-50 rounded-xl border border-sky-200">
-      <div class="text-2xl mb-2">🌊</div>
-      <h4 class="font-heading font-semibold text-sm text-sky-800 mb-1">Wetland — Cards</h4>
-      <p class="text-xs text-sky-700/70">Draw bird cards. Brown powers here let you draw extra cards or peek at the deck. Card access = options.</p>
+      <h4 class="font-heading font-semibold text-sm text-green-800 mb-1">Forest: food</h4>
+      <p class="text-xs text-green-700/70">Gain food from the birdfeeder. Brown powers here often give extra food or cache food on a bird, which scores at the end.</p>
     </div>
     <div class="p-5 bg-amber-50 rounded-xl border border-amber-200">
       <div class="text-2xl mb-2">🌾</div>
-      <h4 class="font-heading font-semibold text-sm text-amber-800 mb-1">Grassland — Eggs</h4>
-      <p class="text-xs text-amber-700/70">Lay eggs on your birds. Brown powers here multiply egg production. This is your point factory.</p>
+      <h4 class="font-heading font-semibold text-sm text-amber-800 mb-1">Grassland: eggs</h4>
+      <p class="text-xs text-amber-700/70">Lay eggs on your birds. Eggs are points and also pay for birds in later columns. This is your point factory.</p>
+    </div>
+    <div class="p-5 bg-sky-50 rounded-xl border border-sky-200">
+      <div class="text-2xl mb-2">🌊</div>
+      <h4 class="font-heading font-semibold text-sm text-sky-800 mb-1">Wetland: cards</h4>
+      <p class="text-xs text-sky-700/70">Draw bird cards. Powers here draw extra cards or tuck them behind birds for points. Cards mean options.</p>
     </div>
   </div>
 
-  <h2>The Engine-Building Timeline</h2>
+  <h2>Go deep in one row, not wide in three</h2>
+
+  <p>
+    New players tend to spread birds evenly. Experienced players usually build one row deep and a second row
+    shallow. Four brown-power birds in the forest turn one action into four or five food. Two birds in each row give
+    you three weak actions instead of one strong one. Pick your main row from your starting hand and bonus card:
+    if you hold cheap wetland birds and a bonus card that rewards cards in hand, the wetland is your engine.
+  </p>
+  <p>
+    Our page on <a href="/games/wingspan/how-many-birds-per-habitat/">how many birds fit in a habitat</a> covers the
+    limits and egg costs of each column.
+  </p>
+
+  <h2>The power colours</h2>
+
+  <ComparisonTable title="When each power triggers">
+    <table>
+      <thead>
+        <tr>
+          <th>Colour</th>
+          <th>When it works</th>
+          <th>Engine value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Brown</strong></td><td>Every time you activate its row</td><td>The core of every engine</td></tr>
+        <tr><td><strong>White</strong></td><td>Once, when you play the bird</td><td>A one-off boost, best early</td></tr>
+        <tr><td><strong>Pink</strong></td><td>Once between your turns, when another player does a certain thing</td><td>Free value on other players' turns. More of it at a bigger table</td></tr>
+        <tr><td><strong>Teal</strong> (European expansion)</td><td>At the end of each round</td><td>Strong when played early</td></tr>
+        <tr><td><strong>Yellow</strong> (Oceania expansion)</td><td>At the end of the game</td><td>Points, not engine</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>
+    Pink powers trip up a lot of groups. Our <a href="/games/wingspan/pink-power-round-end/">pink power guide</a>
+    explains exactly when they trigger.
+  </p>
+
+  <h2>A round-by-round plan</h2>
 
   <div class="my-8 space-y-4">
     <div class="p-5 bg-white rounded-xl border-l-4 border-clay">
       <div class="flex items-center gap-3 mb-2">
         <span class="px-2.5 py-0.5 bg-clay/10 text-clay text-xs font-bold rounded-full">Round 1</span>
-        <h3 class="font-heading font-bold text-bark">Foundation — 8 actions</h3>
+        <h3 class="font-heading font-bold text-bark">Foundation: 8 actions</h3>
       </div>
       <p class="text-sm text-bark/60">
-        Play 2–3 birds that generate food or cards. Prioritize the forest and wetland.
-        Don't lay eggs yet — you need birds on the board first.
+        Play two or three cheap birds with brown powers that make food or cards. Birds in the first column cost no
+        eggs, so this is the cheapest time to build. Only lay eggs if you need them to pay for the next bird.
       </p>
     </div>
     <div class="p-5 bg-white rounded-xl border-l-4 border-clay">
       <div class="flex items-center gap-3 mb-2">
         <span class="px-2.5 py-0.5 bg-clay/10 text-clay text-xs font-bold rounded-full">Round 2</span>
-        <h3 class="font-heading font-bold text-bark">Expand — 7 actions</h3>
+        <h3 class="font-heading font-bold text-bark">Expand: 7 actions</h3>
       </div>
       <p class="text-sm text-bark/60">
-        Fill out your engine. Play birds that chain with existing ones. Start thinking about
-        egg production — play at least one bird in the grassland with a high egg limit.
+        Add birds that work with what you have. Get at least one bird into the grassland with a big egg limit, so
+        the egg row has somewhere to put eggs later.
       </p>
     </div>
     <div class="p-5 bg-white rounded-xl border-l-4 border-clay">
       <div class="flex items-center gap-3 mb-2">
         <span class="px-2.5 py-0.5 bg-clay/10 text-clay text-xs font-bold rounded-full">Round 3</span>
-        <h3 class="font-heading font-bold text-bark">Pivot to Points — 6 actions</h3>
+        <h3 class="font-heading font-bold text-bark">Pivot to points: 6 actions</h3>
       </div>
       <p class="text-sm text-bark/60">
-        Shift toward laying eggs and scoring. Your engine should be self-sustaining now — each
-        action in a habitat triggers multiple brown powers along the row.
+        Play only birds that score well on their own or fit your bonus card. Start using your engine row more than
+        you add to it.
       </p>
     </div>
     <div class="p-5 bg-white rounded-xl border-l-4 border-clay">
       <div class="flex items-center gap-3 mb-2">
         <span class="px-2.5 py-0.5 bg-clay/10 text-clay text-xs font-bold rounded-full">Round 4</span>
-        <h3 class="font-heading font-bold text-bark">Cash In — 5 actions</h3>
+        <h3 class="font-heading font-bold text-bark">Cash in: 5 actions</h3>
       </div>
       <p class="text-sm text-bark/60">
-        Maximum egg production. Every action should generate points. If your engine is
-        working, these 5 actions produce more points than your 8 actions in round 1.
+        Lay eggs, tuck cards and play high-point birds you can afford. If the engine works, these five actions score
+        more than your eight in round 1.
       </p>
     </div>
   </div>
 
-  <h2>Power Combos to Look For</h2>
+  <h2>Combos to look for</h2>
 
   <div class="my-6 space-y-3">
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
         <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[11px] font-bold rounded-full">STRONG</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">Food → Card Converter</h4>
+        <h4 class="font-heading font-semibold text-sm text-bark">Food into cards</h4>
       </div>
-      <p class="text-sm text-bark/60">A forest bird that caches food + a bird that lets you trade cached food for cards. Self-sustaining cycle.</p>
+      <p class="text-sm text-bark/60">A forest that makes more food than you need, plus a bird that turns spare food into cards or eggs. Nothing goes to waste.</p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
         <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[11px] font-bold rounded-full">STRONG</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">Egg Multiplier Chain</h4>
+        <h4 class="font-heading font-semibold text-sm text-bark">Stacked egg layers</h4>
       </div>
-      <p class="text-sm text-bark/60">Multiple birds in the grassland with "lay an extra egg" brown powers. Each lay-eggs action produces 3–5 eggs.</p>
+      <p class="text-sm text-bark/60">Several grassland birds that lay an extra egg when the row activates. One action lays three to five eggs, each worth a point.</p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
         <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-[11px] font-bold rounded-full">ADVANCED</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">Tuck + Draw Engine</h4>
+        <h4 class="font-heading font-semibold text-sm text-bark">Tuck and draw</h4>
       </div>
-      <p class="text-sm text-bark/60">Birds that tuck cards from the deck = VP + deck thinning. Combine with card-draw powers to always have options.</p>
+      <p class="text-sm text-bark/60">Wetland birds that tuck a card from your hand and then draw. Each tucked card is a point, and the draw keeps your hand full. Pair it with a bonus card that rewards tucked cards.</p>
+    </div>
+    <div class="p-4 bg-white rounded-xl border border-bark/10">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-[11px] font-bold rounded-full">ADVANCED</span>
+        <h4 class="font-heading font-semibold text-sm text-bark">Predators and caching</h4>
+      </div>
+      <p class="text-sm text-bark/60">Forest birds that cache food or hunt score a point per cached item. A row of them can outscore eggs late in the game.</p>
     </div>
   </div>
 
-  <InfoBox type="warning" title="The Trap: Playing Too Many Birds">
-    Each bird you play costs food, eggs, and an action. Playing a bird in round 4 that gives you one activation is almost never worth it. Know when to stop building and start scoring.
+  <h2>Let the goals steer you</h2>
+  <p>
+    Your engine should point at the round goals and your bonus card. If round 3's goal is eggs in the grassland,
+    build the grassland. If your bonus card rewards birds with a certain nest type, prefer those when two birds are
+    otherwise equal. Our <a href="/games/wingspan/bonus-cards-explained/">bonus cards guide</a> covers which ones are
+    easiest to build around.
+  </p>
+
+  <InfoBox type="warning" title="The trap: building too long">
+    Each bird costs food, maybe eggs, and an action. A bird you play in round 4 that activates once is rarely worth
+    it unless its printed points are high. Know when to stop building and start scoring.
   </InfoBox>
 
-  <InfoBox type="tip" title="Count Your Actions">
-    You have 26 total actions across all 4 rounds (8+7+6+5). Every bird you play burns one of those actions. A bird needs to generate at least 2–3 points worth of value to justify the action cost of playing it.
+  <InfoBox type="tip" title="Count your actions">
+    You get 26 actions in the whole game (8 + 7 + 6 + 5). Every bird you play uses one. A bird needs to give back at
+    least two or three points of value to earn its place.
   </InfoBox>
 </Article>

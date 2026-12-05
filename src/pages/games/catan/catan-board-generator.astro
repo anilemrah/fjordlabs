@@ -9,9 +9,9 @@ import GiftFaq from "../../../components/GiftFaq.astro";
 import { generate, renderSvg, production, DEFAULT_OPTIONS, COLOURS } from "../../../lib/catanBoard";
 import { getProduct } from "../../../data/products";
 
-const title = "Catan Board Generator: Random & Balanced Maps";
+const title = "Catan Board Generator: Free Balanced Map Randomizer";
 const description =
-  "Free Catan board generator: deal a random, balanced map in one tap. No 6s and 8s together, shuffled harbours, 3–4 or 5–6 players, and a link to share.";
+  "Deal a random, fair Catan map in one tap: no 6s and 8s together, shuffled harbours, 3–4 or 5–6 players. Free, no sign-up, with a link to share the board.";
 const ogImage = "/images/catan-board-generator/og.jpg";
 const url = "https://www.fjord-labs.com/games/catan/catan-board-generator/";
 
@@ -52,6 +52,10 @@ const faqs = [
   {
     q: "How do you set up a balanced Catan board?",
     a: "Keep the 6s and 8s apart, don't let the same number sit on two touching hexes, spread each terrain around the island, and check that no resource gets all the best numbers. This generator does all four for you, and shows how often each resource pays out.",
+  },
+  {
+    q: "Is this a Catan randomizer?",
+    a: "Yes, and a bit more. A plain randomizer shuffles the hexes and numbers with no checks, so it can put two 6s side by side or all the ore in one corner. This one shuffles too, then re-deals until the board passes four fairness rules, so every map is random but none is lopsided. Untick the fairness rules under the board if you want a fully random island.",
   },
   {
     q: "Why shouldn't a 6 and an 8 be next to each other?",
@@ -97,7 +101,7 @@ const icons = {
           </nav>
           <h1 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Catan Board Generator</h1>
           <p class="mt-1.5 max-w-xl text-sm text-cream/60 sm:text-base">
-            Random, balanced boards for 3–6 players. Deal, share the link, and set up the same island at your table.
+            A free map randomizer that keeps every board fair, for 3–6 players. Deal, share the link, and set up the same island at your table.
           </p>
         </div>
         <div class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs tracking-wider text-cream/70">

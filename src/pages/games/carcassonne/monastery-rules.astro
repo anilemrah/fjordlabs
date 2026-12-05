@@ -2,24 +2,28 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
 ---
 
 <Article
   title="Carcassonne Monastery Rules: When Is a Monastery Complete?"
-  description="The simple rule that causes surprisingly many arguments at game night."
+  description="A monastery is complete when all eight tiles around it are placed. How it scores, finished or not, whether diagonals count, and when a monk is worth placing."
   game="carcassonne"
   gameTitle="Carcassonne"
   category="Rules"
+  product="carcassonne-resource-tokens"
   publishDate="2025-05-06"
+  updatedDate="2026-12-05"
 >
   <p>
-    Monasteries (also called cloisters in older editions) are one of the simplest
-    features in Carcassonne — but the completion condition still trips people up.
+    Monasteries, called cloisters in older editions, are the simplest feature in Carcassonne. You still hear the
+    same questions at almost every table: do diagonal tiles count, what does it score if it's not finished, and can
+    you add a monk later?
   </p>
 
-  <KeyTakeaway answer="A monastery is complete when all 8 surrounding tiles are placed. A completed monastery scores 9 points (the monastery tile + 8 surrounding tiles). Incomplete monasteries score 1 point per tile at game end." />
+  <KeyTakeaway answer="A monastery is complete when all eight tiles around it are placed, diagonals included. A finished monastery scores 9 points: one for itself and one for each neighbour. One that's still open at the end of the game scores 1 point for itself plus 1 for each tile around it." />
 
-  <h2>How Monasteries Work</h2>
+  <h2>How monasteries work</h2>
 
   <div class="my-6 p-6 bg-white rounded-2xl border border-bark/10">
     <div class="grid grid-cols-3 gap-2 max-w-[200px] mx-auto mb-4">
@@ -33,47 +37,97 @@ import InfoBox from "../../../components/InfoBox.astro";
       <div class="aspect-square bg-sand rounded flex items-center justify-center text-xs text-bark/30">tile</div>
       <div class="aspect-square bg-sand rounded flex items-center justify-center text-xs text-bark/30">tile</div>
     </div>
-    <p class="text-sm text-bark/60 text-center">A monastery surrounded by all 8 tiles = <strong>9 points</strong> (1 per tile including itself)</p>
+    <p class="text-sm text-bark/60 text-center">A monastery with all eight neighbours placed = <strong>9 points</strong></p>
   </div>
+
+  <p>
+    When you lay a monastery tile, you may put a meeple on the monastery itself. That meeple is a monk. It stays there
+    until all eight surrounding spaces are filled, and then it scores and comes back to you. Like any tile, the
+    monastery tile has to match the edges around it when you place it.
+  </p>
+
+  <ComparisonTable title="Monastery scoring">
+    <table>
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>Points</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Finished during the game</strong></td><td>9</td><td>Scored as soon as the eighth tile goes down</td></tr>
+        <tr><td><strong>Open at the end</strong></td><td>1 + each neighbour</td><td>5 neighbours placed = 6 points</td></tr>
+        <tr><td><strong>No monk on it</strong></td><td>0</td><td>Nobody scores an empty monastery</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <h2>Common questions</h2>
 
   <div class="my-6 space-y-3">
-    <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-      <span class="text-lg shrink-0">✅</span>
-      <p class="text-sm text-emerald-800"><strong>Completed monastery:</strong> All 8 surrounding tiles are placed → score 9 points → return your meeple</p>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Do diagonal tiles count?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>Yes.</strong> All eight surrounding spaces count, including the four corners. That's what makes the maximum 9.</p>
+      </div>
     </div>
-    <div class="flex items-start gap-3 p-4 bg-amber-50 rounded-xl border border-amber-100">
-      <span class="text-lg shrink-0">⏳</span>
-      <p class="text-sm text-amber-800"><strong>Incomplete at game end:</strong> Score 1 point for the monastery tile + 1 per surrounding tile that was placed. (e.g., 5 surrounding tiles = 6 points)</p>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Does it matter what's on the surrounding tiles?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> Any tile counts, whatever is on it and whoever placed it. Even another monastery counts.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Can I put a monk on a monastery on a later turn?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> You can only place a meeple on the tile you just laid, on that turn. A monastery placed without a monk stays empty for the rest of the game.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Can two players share a monastery?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> A monastery is a single tile and can't be joined to anything, so it only ever has one monk. Cities, roads and fields are different: see <a href="/games/carcassonne/can-you-share-a-city/">sharing a city</a>.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">What about the monastery with a road?</h4>
+        <p class="text-sm text-blue-700/70 mt-1">Some monastery tiles have a road leading away. The road is a separate feature: you can put your meeple on the monastery or on the road, not both, and the road scores as a normal road.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Can a farmer use the field around a monastery?</h4>
+        <p class="text-sm text-blue-700/70 mt-1">Yes. The grass around the monastery is a field like any other, so you can place a farmer there instead of a monk. Our <a href="/games/carcassonne/farmer-scoring-explained/">farmer scoring guide</a> explains how fields score.</p>
+      </div>
     </div>
   </div>
 
-  <h2>Common Questions</h2>
+  <h2>When a monk is worth it</h2>
 
-  <div class="my-6 space-y-3">
-    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
-      <span class="text-lg shrink-0">❓</span>
-      <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Do diagonal tiles count?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1"><strong>Yes.</strong> All 8 surrounding positions count — including the 4 diagonal ones. This is what makes monasteries score up to 9.</p>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
-      <span class="text-lg shrink-0">❓</span>
-      <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Does it matter what's on the surrounding tiles?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> Any tile in any orientation counts. The surrounding tiles can have cities, roads, fields — it doesn't matter. Just fill the 8 spaces.</p>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
-      <span class="text-lg shrink-0">❓</span>
-      <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Can I place a meeple on a monastery on a later turn?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> You can only place a meeple on the tile you just placed, on the turn you placed it. If you place a monastery tile without a meeple, it's unoccupied forever.</p>
-      </div>
-    </div>
-  </div>
+  <p>
+    A monastery is the safest points in the game: nobody can steal it, and every tile anyone places nearby helps you.
+    The cost is the meeple. A monk in a quiet corner can sit there for most of the game, and you only have a handful
+    of meeples.
+  </p>
 
-  <InfoBox type="tip" title="Monastery Strategy">
-    Monasteries are most valuable in the center of the board where tiles naturally fill around them. An edge monastery may never complete because tiles rarely stack up along the board's perimeter. Place monastery tiles centrally whenever possible.
+  <ul>
+    <li><strong>Place it in the middle of the action.</strong> Monasteries next to busy cities and roads fill up on their own, because everyone is playing there anyway.</li>
+    <li><strong>Avoid the far edge of the map.</strong> If nobody else needs to build there, you'll be placing all eight tiles yourself.</li>
+    <li><strong>Early is better than late.</strong> A monk placed in the first half has time to finish. One placed in the last few turns usually ends up scoring four or five.</li>
+    <li><strong>Watch opponents' monasteries.</strong> You don't have to fill the last gap around someone else's monk. Leaving a space that only an awkward tile fits can keep their meeple stuck.</li>
+  </ul>
+
+  <InfoBox type="tip" title="Count your meeples">
+    If two of your meeples are stuck on unfinished monasteries, you're playing with fewer pieces than everyone else.
+    It's often better to skip the monk and keep the meeple for a city. More on that in our
+    <a href="/games/carcassonne/strategy-guide/">Carcassonne strategy guide</a>.
   </InfoBox>
 </Article>

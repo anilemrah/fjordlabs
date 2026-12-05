@@ -2,87 +2,150 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
 ---
 
 <Article
-  title="How Does the Factory Work in Scythe?"
-  description="The Factory is the most contested territory on the board. Here's how Factory cards work and why it matters."
+  title="How Does the Factory Work in Scythe? Cards, Timing & Scoring"
+  description="When your character takes a Factory card, how many cards you see, what the card adds to your mat, why its Move is so strong, and what the Factory is worth at the end."
   game="scythe"
   gameTitle="Scythe"
   category="Rules"
   publishDate="2025-05-06"
+  updatedDate="2026-12-05"
 >
   <p>
-    The Factory sits at the center of the Scythe board and is one of the most
-    important strategic elements in the game. Getting there first — and picking
-    the right card — can define your entire game.
+    The Factory sits in the middle of the Scythe board. It gives each player one extra action card for the rest of the
+    game, and whoever holds it at the end scores it as three territories. That makes it the most contested hex on the
+    map, and a source of rules questions: when do you take the card, how many can you choose from, and what happens if
+    you lose a fight there?
   </p>
 
-  <KeyTakeaway answer="When your character reaches the Factory for the first time, pick one of the available Factory cards. It becomes a 5th action on your player mat. The Factory territory also counts as 3 territories for end-game scoring." />
+  <KeyTakeaway answer="The first time your character ends a Move action on the Factory, after winning any combat there, you look at the Factory cards, keep one and put the rest back. The card works as a fifth section of your player mat, and every Factory card's bottom action lets one unit move twice. At the end of the game, the player who controls the Factory counts it as three territories." />
 
-  <h2>How Factory Cards Work</h2>
+  <h2>Taking a Factory card, step by step</h2>
 
   <div class="my-6 space-y-3">
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">1️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>Move your character to the Factory.</strong> It's in the center of the board. You need mechs deployed to cross rivers to get there (unless you're Nordic).</p>
+      <p class="text-sm text-emerald-800"><strong>Move your character onto the Factory.</strong> Only your character can claim a card. Mechs and workers on the Factory don't get one.</p>
     </div>
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">2️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>Pick one Factory card</strong> from those available. There are always one more card than the number of players. First player there gets the best selection.</p>
+      <p class="text-sm text-emerald-800"><strong>Finish the Move action.</strong> If an opponent is there, the combat happens first. You only take a card once the whole Move action is over and you've won.</p>
     </div>
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">3️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>Add it to your player mat</strong> as a 5th action column. You can now use this action on any turn instead of your other 4 actions.</p>
+      <p class="text-sm text-emerald-800"><strong>Look at the cards and keep one.</strong> The first player to arrive sees one card more than the number of players. Each later visitor sees one fewer. Put the rest back.</p>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+      <span class="text-lg shrink-0">4️⃣</span>
+      <p class="text-sm text-emerald-800"><strong>Put it next to your player mat.</strong> From your next turn it's a fifth section you can choose.</p>
     </div>
     <div class="flex items-start gap-3 p-4 bg-amber-50 rounded-xl border border-amber-100">
       <span class="text-lg shrink-0">⚠️</span>
-      <p class="text-sm text-amber-800"><strong>One card per player.</strong> You only pick a Factory card the first time your character visits. Returning later doesn't give you another card.</p>
+      <p class="text-sm text-amber-800"><strong>One card per player, for good.</strong> You can only ever have one Factory card, and you can't swap it by visiting again.</p>
     </div>
   </div>
 
-  <h2>Why the Factory Matters for Scoring</h2>
+  <h2>What the card does</h2>
 
-  <div class="my-6 p-6 bg-white rounded-2xl border border-bark/10">
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="p-4 bg-emerald-50 rounded-xl">
-        <h4 class="font-heading font-semibold text-sm text-emerald-800 mb-2">Territory Scoring</h4>
-        <p class="text-sm text-emerald-700/70">The Factory counts as <strong>3 territories</strong> at game end. At the highest popularity tier, that's 15 coins — more than any other single territory.</p>
-      </div>
-      <div class="p-4 bg-blue-50 rounded-xl">
-        <h4 class="font-heading font-semibold text-sm text-blue-800 mb-2">Action Economy</h4>
-        <p class="text-sm text-blue-700/70">A 5th action gives you more flexibility every turn. Some Factory cards offer powerful move+produce combinations that are better than anything on your player mat.</p>
-      </div>
-    </div>
-  </div>
+  <p>
+    A Factory card is treated like another section of your player mat. On a turn you choose it, you put your action
+    token on it and take one or both of its actions, top row first if you take both. The top action varies from card to
+    card. The bottom action is the same on every card: a Move that lets <strong>one unit move up to two times</strong>.
+  </p>
 
-  <h2>Common Questions</h2>
+  <ComparisonTable title="Factory Move vs your normal Move">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Player mat Move</th>
+          <th>Factory card Move</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Units</strong></td><td>Several units, one territory each</td><td>One unit, up to two territories</td></tr>
+        <tr><td><strong>With the Speed mech ability</strong></td><td>Each mech and the character move one extra</td><td>A mech or the character moves up to three</td></tr>
+        <tr><td><strong>Stops on an encounter or an opponent</strong></td><td>Yes</td><td>Yes, all normal movement rules apply</td></tr>
+        <tr><td><strong>Mine</strong></td><td>Can be used</td><td>Can be used</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <InfoBox type="rule" title="No mat bonuses on the Factory card">
+    Factory card actions are separate from your player mat. Even when one looks like an action on your mat, it doesn't
+    pay recruit ongoing bonuses, structure bonuses or the coins printed on your mat.
+  </InfoBox>
+
+  <h2>Why the Factory matters for scoring</h2>
+
+  <p>
+    The Factory produces no resources, but at the end of the game it counts as <strong>three territories</strong> for
+    whoever controls it. Territory value depends on your popularity, so the Factory is worth:
+  </p>
+
+  <ComparisonTable title="What controlling the Factory is worth at the end">
+    <table>
+      <thead>
+        <tr>
+          <th>Popularity</th>
+          <th>Coins per territory</th>
+          <th>The Factory (3 territories)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0–6</strong></td><td>2</td><td>6 coins</td></tr>
+        <tr><td><strong>7–12</strong></td><td>3</td><td>9 coins</td></tr>
+        <tr><td><strong>13–18</strong></td><td>4</td><td>12 coins</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>
+    That's why the Factory often changes hands in the last few turns, when a single combat there can swing the final
+    score by a dozen coins. Our <a href="/games/scythe/combat-rules-explained/">combat rules guide</a> covers how those
+    fights work.
+  </p>
+
+  <h2>Common questions</h2>
 
   <div class="my-6 space-y-3">
     <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
       <span class="text-lg shrink-0">❓</span>
       <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Can I use my Factory card on the same turn I pick it up?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> You moved to the Factory this turn (using your Move action), so you can't take another top-row action. You can use it starting next turn.</p>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Can I use my Factory card on the turn I take it?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> You reached the Factory with a Move action, so your section for this turn is already chosen. You can pick the Factory card from your next turn.</p>
       </div>
     </div>
     <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
       <span class="text-lg shrink-0">❓</span>
       <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Does my character have to stay at the Factory?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> Once you pick up the card, it's yours permanently. Your character can move freely.</p>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Does my character have to stay on the Factory?</h4>
+        <p class="text-sm text-blue-700/70 mt-1"><strong>No.</strong> The card is yours for the rest of the game wherever your character goes. Staying only matters for controlling the territory at the end.</p>
       </div>
     </div>
     <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
       <span class="text-lg shrink-0">❓</span>
       <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"What if I lose a combat at the Factory?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1">Your character retreats home, but <strong>you keep your Factory card.</strong> The card is never lost. However, you lose control of the Factory territory (and its 3-territory bonus).</p>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">What if I lose a combat at the Factory?</h4>
+        <p class="text-sm text-blue-700/70 mt-1">If it's your first visit, you don't get a card: it's only taken after the Move action ends with you winning. If you already have a card, you keep it, because the choice is permanent. Either way your units retreat home and the winner controls the Factory.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h4 class="font-heading font-semibold text-sm text-blue-800">Is it worth being first?</h4>
+        <p class="text-sm text-blue-700/70 mt-1">The first visitor picks from the most cards. Later visitors pick from fewer, and in a full game the last one may have only a couple to choose from. Whether that's worth a detour depends on how far your character is and what else your engine needs.</p>
       </div>
     </div>
   </div>
 
-  <InfoBox type="tip" title="Factory Rush Strategy">
-    Getting to the Factory first gives you the best card selection and early access to a powerful 5th action. Factions starting closer to the center (Rusviet, Crimea) have a natural advantage. If you're farther away (Nordic, Saxony), sometimes it's better to focus on your home territory engine and let others fight over the Factory.
+  <InfoBox type="tip" title="When to go for the Factory">
+    The extra Move is the biggest reason to go early: moving one unit two spaces helps you reach encounters, rush a
+    mech to a fight, or get your character to a star objective. If your character is far from the centre and your
+    economy needs work, it can be better to build at home first and visit later. Our
+    <a href="/games/scythe/faction-tier-list/">faction tier list</a> covers which factions get moving fastest.
   </InfoBox>
 </Article>
