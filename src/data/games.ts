@@ -69,6 +69,17 @@ export const games: Game[] = [
     complexity: "Medium-Heavy",
   },
   {
+    slug: "finspan",
+    title: "Finspan",
+    image: "/images/games/finspan.svg",
+    description: "The ocean game in the Wingspan family: fish, eggs, schools and predators.",
+    heroDescription:
+      "Finspan is the third game in Stonemaier's Wingspan family, designed by David Gordon and Michael O'Connell and developed by Elizabeth Hargrave, released in 2025. Over four weeks you fill an ocean mat with fish across three depth zones, either playing a fish or sending a diver down to collect eggs, hatch young and draw cards. Three young in one space form a school, and big fish can eat smaller ones. It's the lightest and quickest of the three span games, with a solo mode in the box.",
+    playerCount: "1–5",
+    playTime: "45–60 minutes",
+    complexity: "Light-Medium",
+  },
+  {
     slug: "scythe",
     title: "Scythe",
     image: "/images/games/scythe.svg",

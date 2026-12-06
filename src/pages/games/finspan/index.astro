@@ -1,0 +1,139 @@
+---
+import Base from "../../../layouts/Base.astro";
+import GameBoxImage from "../../../components/GameBoxImage.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import { getProduct } from "../../../data/products";
+import { getGame } from "../../../data/games";
+
+const game = getGame("finspan")!;
+
+// No Finspan-specific product yet: these universal organisers suit its egg, young and school tokens.
+const universalUpgrades = ["hexagon-token-trays", "stackable-resource-tray", "universal-player-tray", "card-holder"]
+  .map((slug) => getProduct(slug))
+  .filter((p) => p !== undefined);
+
+const articles = {
+  rules: [
+    {
+      title: "How to Play Finspan: Rules for Your First Game",
+      description: "Divers, depth zones, eggs, young and schools, and how predators eat smaller fish.",
+      href: "/games/finspan/how-to-play-finspan/",
+    },
+  ],
+  guides: [
+    {
+      title: "Wingspan vs Wyrmspan vs Finspan: Which Span Game Should You Buy?",
+      description: "Birds, dragons or fish: how the three games compare on weight, length, luck and solo play.",
+      href: "/games/finspan/wingspan-vs-wyrmspan-vs-finspan/",
+    },
+    {
+      title: "Finspan vs Wingspan: What's Different and Which to Get",
+      description: "Six actions every week, no dice, no card market and fish that eat fish.",
+      href: "/games/finspan/finspan-vs-wingspan/",
+    },
+    {
+      title: "Is Finspan Worth It? An Honest Look",
+      description: "The quickest and friendliest span game. Who it's perfect for, and who should skip it.",
+      href: "/games/finspan/is-finspan-worth-it/",
+    },
+  ],
+};
+---
+
+<Base
+  title="Finspan: Rules, Comparisons & Accessories | Fjord Labs"
+  description="Everything for Finspan, the ocean game in the Wingspan family: how to play, how it compares with Wingspan and Wyrmspan, whether it's worth it, and organisers for its tokens."
+>
+  <section class="py-16 md:py-20 px-6 bg-sand/50 border-b border-bark/5">
+    <div class="max-w-4xl mx-auto">
+      <nav class="flex items-center gap-2 text-sm text-bark/40 mb-6">
+        <a href="/" class="hover:text-clay transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-bark/60">Finspan</span>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
+        <GameBoxImage game={game} />
+        <div>
+          <h1 class="text-3xl md:text-5xl font-heading font-bold text-bark mb-4 leading-tight">
+            Finspan
+          </h1>
+          <p class="text-lg text-bark/50 max-w-2xl leading-relaxed mb-6">
+            {game.heroDescription}
+          </p>
+
+          <div class="flex flex-wrap gap-6 text-sm text-bark/40">
+            <div><span class="font-semibold text-bark/60">Players:</span> {game.playerCount}</div>
+            <div><span class="font-semibold text-bark/60">Play Time:</span> {game.playTime}</div>
+            <div><span class="font-semibold text-bark/60">Complexity:</span> {game.complexity}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-heading font-bold text-bark mb-2">Learn to Play</h2>
+      <p class="text-bark/40 mb-8">Everything you need for your first dive.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {articles.rules.map((a) => (
+          <ArticleCard title={a.title} description={a.description} href={a.href} category="Rules" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 px-6 bg-sand/30">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-heading font-bold text-bark mb-2">Before You Buy</h2>
+      <p class="text-bark/40 mb-8">How Finspan compares with Wingspan and Wyrmspan, and who it suits.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {articles.guides.map((a) => (
+          <ArticleCard title={a.title} description={a.description} href={a.href} category="Guide" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {universalUpgrades.length > 0 && (
+    <section class="py-14 px-6 border-t border-bark/5">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-heading font-bold text-bark mb-2">Organisers for Finspan's Tokens</h2>
+        <p class="text-bark/40 mb-8">
+          Finspan comes with 90 egg and young tokens and 40 school tokens. These universal trays keep them sorted at the
+          table and in the box.
+        </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {universalUpgrades.map((product) => <ProductCard product={product} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="py-10 px-6 bg-sand/30 border-t border-bark/5">
+    <div class="max-w-4xl mx-auto text-sm text-bark/50">
+      Also in the family: <a href="/games/wingspan/" class="text-clay hover:underline">Wingspan</a>,
+      <a href="/games/wingspan-pocket/" class="text-clay hover:underline">Wingspan Pocket</a> and
+      <a href="/games/wyrmspan/" class="text-clay hover:underline">Wyrmspan</a>. Finspan is a trademark of Stonemaier
+      Games. Fjord Labs isn't affiliated with Stonemaier Games.
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Finspan: Rules, Comparisons & Accessories",
+      description: "Everything for Finspan, the ocean game in the Wingspan family: how to play, comparisons and organisers.",
+      url: "https://www.fjord-labs.com/games/finspan/",
+      publisher: {
+        "@type": "Organization",
+        name: "Fjord Labs",
+        url: "https://www.fjord-labs.com",
+      },
+    })}
+  />
+</Base>

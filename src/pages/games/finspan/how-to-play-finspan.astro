@@ -1,0 +1,187 @@
+---
+import Article from "../../../layouts/Article.astro";
+import KeyTakeaway from "../../../components/KeyTakeaway.astro";
+import InfoBox from "../../../components/InfoBox.astro";
+import StepList from "../../../components/StepList.astro";
+import Step from "../../../components/Step.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
+import QuickFact from "../../../components/QuickFact.astro";
+---
+
+<Article
+  title="How to Play Finspan: Rules for Your First Game"
+  description="Finspan rules explained: the ocean mat and its three depth zones, the two things you can do on a turn, eggs, young and schools, predators, and how scoring works."
+  game="finspan"
+  gameTitle="Finspan"
+  category="Rules"
+  product="hexagon-token-trays"
+  publishDate="2026-12-06"
+>
+  <p>
+    Finspan is the ocean game in Stonemaier's Wingspan family. You fill an ocean mat with fish, raise young, form
+    schools and let big fish eat small ones. If you know Wingspan, a lot will feel familiar, but several things work
+    differently. This guide covers everything you need for a first game.
+  </p>
+
+  <KeyTakeaway answer="Finspan lasts four rounds, called weeks, and you get six actions every week. Each action is one of two things: play a fish card onto your ocean mat, or send a diver down one of your three dive sites to collect what that column offers. At the end you score your fish, eggs and young, every fish you've eaten, 6 points per school, and the weekly achievements." />
+
+  <div class="my-8 flex flex-wrap gap-3">
+    <QuickFact label="Players" value="1–5" icon="👥" />
+    <QuickFact label="Time" value="45–60 min" icon="⏱️" />
+    <QuickFact label="Age" value="10+" icon="🎂" />
+    <QuickFact label="Solo mode" value="Included" icon="🧩" />
+  </div>
+
+  <h2>What's in the box</h2>
+
+  <ComparisonTable title="Finspan components">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Count</th>
+          <th>What it's for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Fish cards</strong></td><td>125, plus 10 starter fish</td><td>The fish you play onto your mat</td></tr>
+        <tr><td><strong>Ocean mats</strong></td><td>5</td><td>Your personal board: three dive sites, three depth zones</td></tr>
+        <tr><td><strong>Divers</strong></td><td>6 per player</td><td>Your six actions each week</td></tr>
+        <tr><td><strong>Egg and young tokens</strong></td><td>90</td><td>Eggs laid on fish, and the young they hatch into</td></tr>
+        <tr><td><strong>School tokens</strong></td><td>40</td><td>Three young in one space become a school</td></tr>
+        <tr><td><strong>Achievement board and tiles</strong></td><td>1 board, 9 tiles</td><td>The goal scored at the end of each week</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>There are no dice. Everything you collect comes from your own dives and your fish.</p>
+
+  <h2>The ocean mat</h2>
+
+  <p>
+    Your mat is a grid. The three columns are your <strong>dive sites</strong>, and the three rows are the depth
+    zones: <strong>Sunlight</strong> at the top, <strong>Twilight</strong> in the middle and
+    <strong>Midnight</strong> at the bottom. Each zone starts with a small forage fish printed on the mat, and every
+    fish card says which zone or column it can live in.
+  </p>
+
+  <InfoBox type="rule" title="No left-to-right order">
+    Unlike Wingspan, you don't fill spaces in order. You can play a fish into any open space its card allows.
+  </InfoBox>
+
+  <h2>Setup</h2>
+
+  <StepList title="Getting ready">
+    <Step number={1} title="Mats and divers">
+      Each player takes an ocean mat and the six divers in their colour.
+    </Step>
+    <Step number={2} title="Cards">
+      Shuffle the fish deck and deal each player a starting hand of five cards. There's no face-up card market: you
+      always draw from the top of the deck.
+    </Step>
+    <Step number={3} title="Starting tokens">
+      Give everyone their starting eggs and young as shown in the rulebook, and put the rest of the eggs, young and
+      schools in a supply everyone can reach.
+    </Step>
+    <Step number={4} title="Achievements">
+      Set out the achievement board with this game's weekly achievement tiles. The tiles are double-sided, with a
+      simpler side for a first game.
+    </Step>
+  </StepList>
+
+  <h2>Your turn: play a fish or dive</h2>
+
+  <h3>Play a fish</h3>
+  <p>
+    Choose a fish from your hand and an open space it's allowed in. Pay its cost, which can be cards discarded from
+    your hand, eggs or young from your mat, or even a whole school. Some fish trigger an effect as soon as they're
+    played.
+  </p>
+  <p>
+    Discarded cards go to your own discard pile, not a shared one, and some actions let you take a card back from it.
+  </p>
+
+  <h3>Dive</h3>
+  <p>
+    Send a diver down one of your three dive sites. Each site does a different job: between them they let you draw or
+    take back cards, lay eggs on your fish, and hatch eggs into young and move them. Depth matters: a zone's bonus only
+    counts if that column has a fish in that zone, and fish with "when activated" powers in the column join in. The
+    first dive into each site in a week also gives a one-time bonus.
+  </p>
+
+  <InfoBox type="tip" title="Six actions, every week">
+    You get six actions in every one of the four weeks, 24 in total. Wingspan's actions shrink each round; Finspan's
+    don't, so you can plan on the same number every week.
+  </InfoBox>
+
+  <h2>Eggs, young and schools</h2>
+
+  <ul>
+    <li><strong>Eggs</strong> are laid on your fish. Each fish can hold one egg.</li>
+    <li><strong>Young</strong> hatch from eggs. Several young can share a space and they can move around your mat.</li>
+    <li><strong>Schools</strong> form when three young gather in one space: swap them for a school token. Each space can hold one school, and young can't swim through a space with a school.</li>
+  </ul>
+
+  <p>
+    Schools are the big prize at 6 points each, and they can also pay for some fish. Choosing between cashing a school
+    in and keeping it for points is one of the game's best decisions.
+  </p>
+
+  <h2>Predators: fish that eat fish</h2>
+
+  <p>
+    Every card shows the fish's length, its "finspan", in centimetres. Some fish are played on top of a smaller fish,
+    eating it. The eaten fish stays tucked under the predator and is worth 1 point at the end. It's a way to upgrade a
+    space and score at the same time, and one of the things reviewers liked most.
+  </p>
+
+  <h2>Fish powers</h2>
+
+  <ComparisonTable title="When a fish's power works">
+    <table>
+      <thead>
+        <tr>
+          <th>Power</th>
+          <th>When it works</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>When played</strong></td><td>Once, as soon as the fish goes on your mat</td></tr>
+        <tr><td><strong>When activated</strong></td><td>Each time you dive into that fish's column</td></tr>
+        <tr><td><strong>End of game</strong></td><td>Scores at the end of the fourth week</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <h2>End of the week and scoring</h2>
+
+  <p>
+    When everyone has taken their six actions, the week ends. Everyone scores that week's achievement, takes their
+    divers back, and a new week begins. After the fourth week, the game ends and you add up:
+  </p>
+
+  <ul>
+    <li>the points printed on your fish, plus any end-of-game powers,</li>
+    <li>1 point for each egg and each young on your mat,</li>
+    <li>1 point for each fish you've eaten,</li>
+    <li>6 points for each school,</li>
+    <li>your achievement points from the four weeks.</li>
+  </ul>
+
+  <h2>Solo play</h2>
+  <p>
+    Finspan includes a solo opponent called the Nautoma, made by the Automa Factory, with its own rulebook and five
+    difficulty levels. Reviewers rate it highly and found it easy to pick up.
+  </p>
+
+  <InfoBox type="tip" title="Keeping the tokens tidy">
+    With 90 egg and young tokens and 40 schools, the supply takes up space. Small bowls or
+    <a href="/products/hexagon-token-trays/">stackable token trays</a> keep each type separate and speed up setup.
+  </InfoBox>
+
+  <p>
+    Deciding whether to buy it? Read <a href="/games/finspan/is-finspan-worth-it/">Is Finspan worth it?</a>, or see how
+    it compares in <a href="/games/finspan/finspan-vs-wingspan/">Finspan vs Wingspan</a> and
+    <a href="/games/finspan/wingspan-vs-wyrmspan-vs-finspan/">Wingspan vs Wyrmspan vs Finspan</a>.
+  </p>
+</Article>

@@ -59,6 +59,7 @@ src/pages/
     ├── wingspan/            # 8 articles + hub
     ├── wingspan-pocket/     # 2 articles + hub
     ├── wyrmspan/            # 3 articles + hub
+    ├── finspan/             # 4 articles + hub (no products yet: hub shows universal organisers)
     ├── scythe/              # 3 articles + hub
     ├── duel-of-meloch/      # 5 articles + hub (standalone Scythe spin-off)
     ├── terraforming-mars/   # 3 articles + hub
@@ -98,6 +99,9 @@ Placeholder SVGs in `public/images/games/`. Need to be replaced with real box ar
 - **Wingspan** — 8 articles, 8 products
 - **Wingspan Pocket** — 2 articles, 2 products (Insert, Sleeved Cards Insert)
 - **Wyrmspan** — 3 articles, 1 product
+- **Finspan** — 4 articles (how to play, worth it, vs Wingspan, Wingspan vs Wyrmspan vs Finspan), no product yet
+  (Anil may make one). Articles use universal products (`hexagon-token-trays`) until then. Released 2025, so
+  facts come from Stonemaier's page and reviews, not memory: don't invent card names or mechanics.
 - **Scythe** — 3 articles, 2 products. Hub cross-links to Duel of Meloch.
 - **Duel of Meloch** — 5 articles, 2 products (Insert, 4-Colour Insert with Lids). Standalone Stonemaier
   spin-off (July 2026), so it gets its own hub rather than living under Scythe —
