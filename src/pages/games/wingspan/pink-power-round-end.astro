@@ -7,106 +7,150 @@ import ComparisonTable from "../../../components/ComparisonTable.astro";
 
 <Article
   title="Does Wingspan's Pink Power Trigger at Round End?"
-  description="The most confusing power type in Wingspan — when exactly does it activate?"
+  description="Pink powers work once between your turns, when another player does what the card names. They don't trigger at round end or on your own turn. Every rule and common mistake."
   game="wingspan"
   gameTitle="Wingspan"
   category="Rules"
   product="wingspan-food-tokens"
   publishDate="2025-05-06"
+  updatedDate="2026-12-06"
 >
   <p>
-    You just played a bird with a pink "once between turns" power. The round is
-    ending. Does the pink power trigger now? What about when another player
-    activates your row?
+    You have a bird with a pink "once between turns" power, and the round is about to end. Does it trigger? And
+    how often can it go off while the other players take their turns? Pink powers are the ones groups most often
+    play wrong, usually by triggering them too often or forgetting them completely.
   </p>
 
-  <KeyTakeaway answer="Pink powers activate once between each of your turns — triggered by OTHER players' actions in the matching habitat. They do NOT trigger at round end." />
+  <KeyTakeaway answer="No. A pink power never triggers because a round ends. It triggers when another player does the specific thing written on the card, such as laying eggs or playing a bird in a certain habitat, and it can do so at most once between one of your turns and the next." />
 
-  <h2>The Three Power Colors</h2>
+  <h2>The power colours in the base game</h2>
 
   <div class="my-6 grid sm:grid-cols-3 gap-4">
     <div class="p-5 bg-white rounded-xl border border-bark/10 text-center">
       <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-3">
         <span class="text-amber-700 font-bold text-sm">W</span>
       </div>
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">White — When Played</h4>
-      <p class="text-xs text-bark/50">Triggers once, immediately when the bird enters play.</p>
+      <h4 class="font-heading font-semibold text-sm text-bark mb-1">White: when played</h4>
+      <p class="text-xs text-bark/50">Works once, straight after you play the bird.</p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-bark/10 text-center">
       <div class="w-10 h-10 rounded-full bg-amber-700/20 flex items-center justify-center mx-auto mb-3">
         <span class="text-amber-800 font-bold text-sm">B</span>
       </div>
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Brown — When Activated</h4>
-      <p class="text-xs text-bark/50">Triggers every time you use the action in that bird's habitat row.</p>
+      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Brown: when activated</h4>
+      <p class="text-xs text-bark/50">Works every time you use the habitat row the bird is in, on your turn.</p>
     </div>
     <div class="p-5 bg-pink-50 rounded-xl border border-pink-200 text-center">
       <div class="w-10 h-10 rounded-full bg-pink-200 flex items-center justify-center mx-auto mb-3">
         <span class="text-pink-700 font-bold text-sm">P</span>
       </div>
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Pink — Between Turns</h4>
-      <p class="text-xs text-bark/50">Triggers when an opponent performs an action in the matching habitat.</p>
+      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Pink: once between turns</h4>
+      <p class="text-xs text-bark/50">Works on other players' turns, when they do what the card says.</p>
     </div>
   </div>
 
-  <h2>When Exactly Do Pink Powers Trigger?</h2>
+  <p>
+    The expansions add two more: teal powers at the end of each round (European) and yellow powers at the end of the
+    game (Oceania). Our <a href="/games/wingspan/engine-building-guide/">engine-building guide</a> covers how all five
+    fit into a strategy.
+  </p>
 
-  <p>Pink powers activate when:</p>
+  <h2>What triggers a pink power</h2>
 
-  <div class="my-6 space-y-3">
-    <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-      <span class="text-lg shrink-0">✅</span>
-      <p class="text-sm text-emerald-800">Another player takes an action in the <strong>same habitat row</strong> as your pink-powered bird</p>
-    </div>
-    <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-      <span class="text-lg shrink-0">✅</span>
-      <p class="text-sm text-emerald-800">It can trigger <strong>once per opponent's turn</strong> (not once per game or per round)</p>
-    </div>
-    <div class="flex items-start gap-3 p-4 bg-red-50 rounded-xl border border-red-100">
-      <span class="text-lg shrink-0">❌</span>
-      <p class="text-sm text-red-800">It does <strong>NOT</strong> trigger at end of round</p>
-    </div>
-    <div class="flex items-start gap-3 p-4 bg-red-50 rounded-xl border border-red-100">
-      <span class="text-lg shrink-0">❌</span>
-      <p class="text-sm text-red-800">It does <strong>NOT</strong> trigger on your own turns</p>
-    </div>
-  </div>
+  <p>
+    The trigger is printed on the card, and it's always something another player does. It has nothing to do with
+    which habitat your own bird lives in. Typical triggers are:
+  </p>
 
-  <InfoBox type="tip" title="Why Pink Powers Are Sneaky Good">
-    In a 4–5 player game, pink powers trigger many times per round because you have more opponents. A pink power bird in a popular habitat can outperform brown powers in larger games.
+  <ul>
+    <li>another player <strong>lays eggs</strong>,</li>
+    <li>another player <strong>plays a bird</strong> in a certain habitat,</li>
+    <li>another player <strong>gains a certain food</strong> with the gain food action,</li>
+    <li>another player's <strong>predator succeeds</strong>.</li>
+  </ul>
+
+  <p>
+    When that happens, you may use your bird's power. It's optional, like every power in Wingspan, and it happens
+    during their turn.
+  </p>
+
+  <h2>How often it can trigger</h2>
+
+  <p>
+    "Once between turns" means once between one of your turns and the next, not once per opponent. In a five-player
+    game, four other turns happen before yours, but each pink bird can still only fire once in that stretch. Once
+    your turn comes around, it's ready again.
+  </p>
+
+  <InfoBox type="rule" title="Two pink birds, two triggers">
+    The limit is per bird. If you have two birds with pink powers, each can trigger once between your turns, even
+    from the same action by another player.
   </InfoBox>
 
-  <h2>Common Pink Power Mistakes</h2>
+  <h2>Does it trigger at the end of a round?</h2>
 
-  <ComparisonTable title="Right vs. Wrong">
+  <p>
+    No. The end of a round isn't a player action, so nothing about it matches a pink trigger. A pink power can
+    still go off during the last turns of a round, if another player does the right thing on their final turn. It
+    just isn't triggered by the round ending.
+  </p>
+
+  <p>
+    The power you might be thinking of is teal: those birds, from the European expansion, do something at the end
+    of every round. Pink and teal are easy to mix up at a glance.
+  </p>
+
+  <h2>Common mistakes</h2>
+
+  <ComparisonTable title="What groups get wrong">
     <table class="w-full text-sm">
       <thead>
         <tr>
           <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Mistake</th>
-          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Correct Rule</th>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">The rule</th>
         </tr>
       </thead>
       <tbody>
         <tr class="border-t border-bark/5">
-          <td class="p-3 text-red-600">Triggering pink at end of round</td>
-          <td class="p-3 text-emerald-700">Pink only triggers between turns</td>
+          <td class="p-3 text-red-600">Triggering it at the end of a round</td>
+          <td class="p-3 text-emerald-700">Only another player's action can trigger it</td>
         </tr>
         <tr class="border-t border-bark/5">
-          <td class="p-3 text-red-600">Triggering pink on your own turn</td>
-          <td class="p-3 text-emerald-700">Pink only triggers on opponents' turns</td>
+          <td class="p-3 text-red-600">Triggering it on your own turn</td>
+          <td class="p-3 text-emerald-700">Your own actions never count, even if they match the card</td>
         </tr>
         <tr class="border-t border-bark/5">
-          <td class="p-3 text-red-600">Triggering pink multiple times per opponent turn</td>
-          <td class="p-3 text-emerald-700">Once per opponent's turn maximum</td>
+          <td class="p-3 text-red-600">Triggering it once per opponent</td>
+          <td class="p-3 text-emerald-700">Once between your turns, however many players there are</td>
         </tr>
         <tr class="border-t border-bark/5">
-          <td class="p-3 text-red-600">Forgetting to trigger pink entirely</td>
-          <td class="p-3 text-emerald-700">Check after every opponent's action in the matching row</td>
+          <td class="p-3 text-red-600">Reading it as "the same habitat as my bird"</td>
+          <td class="p-3 text-emerald-700">Follow the trigger printed on the card</td>
+        </tr>
+        <tr class="border-t border-bark/5">
+          <td class="p-3 text-red-600">Forgetting it completely</td>
+          <td class="p-3 text-emerald-700">Watch for the trigger on every other player's turn, or ask the table to remind you</td>
         </tr>
       </tbody>
     </table>
   </ComparisonTable>
 
-  <InfoBox type="info" title="Solo Mode Note">
-    In solo mode, pink powers trigger via the Automa's actions. Check the Automa rules for specifics on which actions count.
+  <h2>Are pink powers worth playing?</h2>
+
+  <p>
+    Each one is small: an egg, a tucked card, a food. But they work on other people's turns, so they don't cost
+    you an action. They're best early, when there are many turns left to trigger them, and in bigger games, where
+    the thing they watch for happens more often. A pink bird played in round 4 usually triggers only a few times.
+  </p>
+
+  <InfoBox type="info" title="Solo games">
+    Pink powers depend on other players' actions, and the Automa doesn't take its turns the way a player does.
+    Check the Automa rulebook for how they're handled in a solo game.
   </InfoBox>
+
+  <p>
+    More Wingspan rules: <a href="/games/wingspan/how-does-birdfeeder-work/">the birdfeeder</a>,
+    <a href="/games/wingspan/egg-limit-rules/">egg limits</a> and
+    <a href="/games/wingspan/how-many-birds-per-habitat/">how many birds fit in a habitat</a>.
+  </p>
 </Article>

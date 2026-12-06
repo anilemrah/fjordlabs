@@ -55,7 +55,7 @@ src/pages/
 ├── about.astro              # About page
 ├── products/               # Product index + [slug] detail pages
 └── games/
-    ├── catan/               # 11 articles + hub, upgrade guide, board generator (src/lib/catanBoard.ts)
+    ├── catan/               # 12 articles + hub, upgrade guide, board generator (src/lib/catanBoard.ts)
     ├── wingspan/            # 8 articles + hub
     ├── wingspan-pocket/     # 2 articles + hub
     ├── wyrmspan/            # 3 articles + hub
@@ -64,7 +64,7 @@ src/pages/
     ├── terraforming-mars/   # 3 articles + hub
     ├── carcassonne/         # 5 articles + hub
     ├── flip-7/              # 6 articles + hub
-    ├── cascadia/            # 6 articles + hub (incl. vs Wingspan)
+    ├── cascadia/            # 7 articles + hub (incl. vs Wingspan, vs Carcassonne)
     ├── everdell/            # 6 articles + hub (incl. vs Wingspan)
     ├── forest-shuffle/      # 5 articles + hub (incl. vs Wingspan, vs Cascadia)
     ├── agricola/            # 4 articles + hub
@@ -94,7 +94,7 @@ Placeholder SVGs in `public/images/games/`. Need to be replaced with real box ar
 ## Current State (160 pages live, 60 products — synced with Etsy 2026-10-09, plus the Cities & Knights commodity tokens added 2026-10-20 and the Forest Shuffle insert added 2026-11-20; the Catan blanket sold out for good on 2026-11-19)
 
 ### Games with products + articles
-- **Catan** — 11 articles (incl. vs Carcassonne), 9 products (incl. Cities & Knights commodity tokens). The handmade blanket sold out for good in Nov 2026 and redirects to the gift guide.
+- **Catan** — 12 articles (incl. vs Carcassonne, vs Ticket to Ride), 9 products (incl. Cities & Knights commodity tokens). The handmade blanket sold out for good in Nov 2026 and redirects to the gift guide.
 - **Wingspan** — 8 articles, 8 products
 - **Wingspan Pocket** — 2 articles, 2 products (Insert, Sleeved Cards Insert)
 - **Wyrmspan** — 3 articles, 1 product
@@ -107,7 +107,7 @@ Placeholder SVGs in `public/images/games/`. Need to be replaced with real box ar
 - **Terraforming Mars** — 3 articles, 2 products
 - **Carcassonne** — 5 articles, 1 product
 - **Flip 7** — 6 articles, no products (the organizer insert was delisted on Etsy in Oct 2026; its product page redirects to the hub)
-- **Cascadia** — 6 articles, 2 products (Game Tray, Pinecone Tokens)
+- **Cascadia** — 7 articles, 2 products (Game Tray, Pinecone Tokens)
 - **Everdell** — 6 articles, 2 products (Open Signs, Forest Upgrade Kit)
 - **Agricola** — 4 articles, 3 products (Resource Bundle, Rice & Reed, Pumpkins)
 - **Forest Shuffle** — 5 articles, 1 product (insert for the base game + Alpine, Woodland Edge and Exploration,
