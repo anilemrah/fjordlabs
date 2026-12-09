@@ -2,93 +2,199 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
+import GiftPick from "../../../components/GiftPick.astro";
 ---
 
 <Article
   title="How Many Birds Can You Play Per Habitat in Wingspan?"
-  description="The 5-bird limit per row, what it means for your strategy, and how expansions change it."
+  description="Five birds per habitat, 15 in all. What each space on the player mat gives, the egg cost of each column, and how many birds to aim for in each row."
   game="wingspan"
   gameTitle="Wingspan"
   category="Rules"
+  product="wingspan-player-tray"
   publishDate="2025-05-06"
+  updatedDate="2026-12-09"
 >
   <p>
-    Each row on your player mat represents a habitat — and each has space for
-    exactly 5 birds. But the real question isn't how many you <em>can</em> play,
-    it's how many you <em>should</em>.
+    Each row on your Wingspan player mat is a habitat: forest, grassland and wetland. Each one has room for five
+    birds. But the limit is only half the story. Every bird you add also makes that row's action stronger and costs
+    more eggs than the last, so the real question is how many birds you <em>should</em> play in each row.
   </p>
 
-  <KeyTakeaway answer="Each habitat (forest, grassland, wetland) holds a maximum of 5 birds. Each bird you play in a row unlocks more powerful versions of that row's action. You don't need to fill every row — focus on the habitats that matter to your engine." />
+  <KeyTakeaway answer="You can play up to 5 birds in each habitat, so 15 in total, and only in a habitat shown on the bird's card. Each bird you add uncovers a stronger space in that row: up to 3 food in the forest, 4 eggs in the grassland and 3 cards in the wetland. On top of its food cost, a bird costs 0 eggs in column 1, 1 egg in columns 2 and 3, and 2 eggs in columns 4 and 5." />
 
-  <h2>The Three Habitats</h2>
+  <h2>The rules in short</h2>
+
+  <ul>
+    <li><strong>Five birds per habitat.</strong> The rulebook is plain about it: the mat limits you to a maximum of 5 birds in each habitat.</li>
+    <li><strong>Only where the bird lives.</strong> A bird goes in a habitat shown on its card. If it shows more than one, you choose.</li>
+    <li><strong>Left to right.</strong> New birds always go in the leftmost empty space of the row.</li>
+    <li><strong>Birds mostly stay put.</strong> A few birds have a power that lets them move to another habitat when
+      they're the rightmost bird in their row, but they still need a free space there.</li>
+  </ul>
+
+  <h2>What each space gives you</h2>
+
+  <p>
+    When you take the forest, grassland or wetland action, you put your action cube on the leftmost space in that row
+    that isn't covered by a bird and take what it shows. Then you activate the brown powers in that row from right to
+    left. So every bird you add pushes your cube one space to the right. These are the values on the base game mat:
+  </p>
+
+  <ComparisonTable title="Base game player mat">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Birds in the row</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">🌲 Forest: food</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">🌾 Grassland: eggs</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">💧 Wetland: cards</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Bonus swap?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-bark/5"><td class="p-3">0</td><td class="p-3 text-center">1</td><td class="p-3 text-center">2</td><td class="p-3 text-center">1</td><td class="p-3 text-center text-bark/40">No</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">1</td><td class="p-3 text-center">1</td><td class="p-3 text-center">2</td><td class="p-3 text-center">1</td><td class="p-3 text-center font-semibold">Yes</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">2</td><td class="p-3 text-center">2</td><td class="p-3 text-center">3</td><td class="p-3 text-center">2</td><td class="p-3 text-center text-bark/40">No</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">3</td><td class="p-3 text-center">2</td><td class="p-3 text-center">3</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-semibold">Yes</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">4</td><td class="p-3 text-center">3</td><td class="p-3 text-center">4</td><td class="p-3 text-center">3</td><td class="p-3 text-center text-bark/40">No</td></tr>
+        <tr class="border-t border-bark/5 bg-amber-50/50"><td class="p-3 font-semibold">5 (full)</td><td class="p-3 text-center font-bold">3</td><td class="p-3 text-center font-bold">4</td><td class="p-3 text-center font-bold">3</td><td class="p-3 text-center font-semibold">Yes</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>
+    The pattern is the same in every row: an odd-numbered bird adds a bonus swap, an even-numbered bird adds one more
+    food, egg or card. The bonus swaps are optional and you can use each one once per action:
+  </p>
 
   <div class="my-6 space-y-4">
     <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-200">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-2xl">🌲</span>
-        <div>
-          <h3 class="font-heading font-bold text-bark">Forest (Gain Food)</h3>
-          <p class="text-xs text-emerald-700">5 bird slots → actions get stronger as you add birds</p>
-        </div>
+        <h3 class="font-heading font-bold text-bark">Forest: discard a card for food</h3>
       </div>
       <p class="text-sm text-bark/60">
-        More birds = more food per action. At 5 birds, you gain 1 food + activate up to 5 brown "when activated" powers.
+        Discard 1 bird card from your hand to take 1 more food from the birdfeeder. Good when your hand is full of
+        birds you can't afford anyway.
       </p>
     </div>
 
     <div class="p-5 bg-amber-50 rounded-xl border border-amber-200">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-2xl">🌾</span>
-        <div>
-          <h3 class="font-heading font-bold text-bark">Grassland (Lay Eggs)</h3>
-          <p class="text-xs text-amber-700">5 bird slots → more eggs per action</p>
-        </div>
+        <h3 class="font-heading font-bold text-bark">Grassland: pay food for an egg</h3>
       </div>
       <p class="text-sm text-bark/60">
-        More birds = more eggs laid per action. Eggs are currency for playing new birds and score 1 VP each at game end.
+        Pay 1 food token to lay 1 more egg. Worth it late in the game, when an egg is a point and spare food isn't.
       </p>
     </div>
 
     <div class="p-5 bg-blue-50 rounded-xl border border-blue-200">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-2xl">💧</span>
-        <div>
-          <h3 class="font-heading font-bold text-bark">Wetland (Draw Cards)</h3>
-          <p class="text-xs text-blue-700">5 bird slots → more card draw per action</p>
-        </div>
+        <h3 class="font-heading font-bold text-bark">Wetland: discard an egg for a card</h3>
       </div>
       <p class="text-sm text-bark/60">
-        More birds = more cards drawn per action. Cards give you options — but drawing without playing is wasted actions.
+        Remove 1 egg from any of your birds to draw 1 more card. Handy early, when you need options more than points.
       </p>
     </div>
   </div>
 
-  <h2>How the Cost Scales</h2>
+  <h2>What each bird costs in eggs</h2>
 
-  <div class="my-6 overflow-hidden rounded-xl border border-bark/10">
+  <p>
+    The egg cost is printed above each column of the mat, and it's paid on top of the bird's own food cost. You can
+    take the eggs from any of your birds, in any habitat.
+  </p>
+
+  <ComparisonTable title="Egg cost by column">
     <table class="w-full text-sm">
       <thead>
         <tr>
-          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Bird Slot</th>
-          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Egg Cost to Play</th>
-          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Why It Matters</th>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Column</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Egg cost</th>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">What it means</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="border-t border-bark/5"><td class="p-3">1st bird</td><td class="p-3 text-center">0 eggs</td><td class="p-3 text-bark/50">Free — always play here first</td></tr>
-        <tr class="border-t border-bark/5"><td class="p-3">2nd bird</td><td class="p-3 text-center">1 egg</td><td class="p-3 text-bark/50">Cheap — usually worth it</td></tr>
-        <tr class="border-t border-bark/5"><td class="p-3">3rd bird</td><td class="p-3 text-center">2 eggs</td><td class="p-3 text-bark/50">Consider whether the bird is strong enough</td></tr>
-        <tr class="border-t border-bark/5"><td class="p-3">4th bird</td><td class="p-3 text-center">2 eggs</td><td class="p-3 text-bark/50">Only for high-value birds</td></tr>
-        <tr class="border-t border-bark/5 bg-amber-50/50"><td class="p-3 font-semibold">5th bird</td><td class="p-3 text-center font-bold">2 eggs</td><td class="p-3 text-bark/50">Rarely worth it unless it completes a combo</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">1st bird</td><td class="p-3 text-center">0</td><td class="p-3 text-bark/50">Free: just the food cost</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">2nd bird</td><td class="p-3 text-center">1</td><td class="p-3 text-bark/50">Cheap, and unlocks the 2-food / 3-egg / 2-card space</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">3rd bird</td><td class="p-3 text-center">1</td><td class="p-3 text-bark/50">Same price as the 2nd, so often good value</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">4th bird</td><td class="p-3 text-center">2</td><td class="p-3 text-bark/50">Unlocks the top amount in the row</td></tr>
+        <tr class="border-t border-bark/5 bg-amber-50/50"><td class="p-3 font-semibold">5th bird</td><td class="p-3 text-center font-bold">2</td><td class="p-3 text-bark/50">Adds only the bonus swap, so the bird itself has to be worth it</td></tr>
       </tbody>
     </table>
-  </div>
+  </ComparisonTable>
 
-  <p class="text-sm text-bark/50">
-    Note: the egg cost shown is <em>in addition to</em> the bird's own food cost. A 3-food bird in the 5th slot costs 3 food + 2 eggs.
+  <p>
+    Filling one row costs 6 eggs (0 + 1 + 1 + 2 + 2), and filling the whole mat costs 18, plus all that food. A 3-food
+    bird in the fifth column costs 3 food and 2 eggs.
   </p>
 
-  <InfoBox type="tip" title="Don't Fill Every Row">
-    New players try to fill all 3 habitats evenly. Experienced players focus on 1–2 rows and build deep engines there. A forest with 4 strong "when activated" birds generates far more value than 3 habitats with 2 mediocre birds each.
+  <InfoBox type="rule" title="Can you ever have more than 5 birds in a habitat?">
+    No. The five-bird limit is fixed, and a bird with no free space in any of the habitats on its card simply can't
+    be played.
   </InfoBox>
+
+  <h2>How many birds should you play in each row?</h2>
+
+  <p>
+    A game of Wingspan gives you 26 turns in all: 8, 7, 6 and then 5 across the four rounds. Playing all 15 birds would
+    use 15 of those turns before you've gathered the food and eggs to pay for them, so almost nobody fills the mat.
+    The choice is where to put the birds you do play.
+  </p>
+
+  <div class="my-6 space-y-3">
+    <div class="p-4 bg-white rounded-xl border border-bark/10">
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Get your main row to two birds early</h3>
+      <p class="text-sm text-bark/60">
+        The jump from 1 to 2 food, 2 to 3 eggs or 1 to 2 cards comes with your second bird in a row, which costs only
+        1 egg. That's the best value on the mat, and it makes every later action in that row better.
+      </p>
+    </div>
+    <div class="p-4 bg-white rounded-xl border border-bark/10">
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Put brown powers where you'll take the action</h3>
+      <p class="text-sm text-bark/60">
+        A bird's brown power only fires when you take that row's action. Stacking good brown powers in the row you
+        use most is how an engine forms. See the <a href="/games/wingspan/engine-building-guide/">engine-building
+        guide</a> for how to plan one.
+      </p>
+    </div>
+    <div class="p-4 bg-white rounded-xl border border-bark/10">
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Check the goals and your bonus card</h3>
+      <p class="text-sm text-bark/60">
+        Some end-of-round goals count the birds in one habitat. The Ecologist bonus card scores the birds in your
+        <em>emptiest</em> habitat, which rewards spreading out. Forester, Prairie Manager and Wetland Scientist score
+        birds that can live only in that one habitat. Our <a href="/games/wingspan/bonus-cards-explained/">bonus cards
+        guide</a> lists them all.
+      </p>
+    </div>
+  </div>
+
+  <InfoBox type="tip" title="Don't spread too thin">
+    New players often put one bird in each habitat and stop there. Every row then stays on its weakest spaces. Two
+    rows with two or three birds each usually beat three rows with one bird each, unless a goal or the Ecologist says
+    otherwise.
+  </InfoBox>
+
+  <GiftPick
+    slug="wingspan-player-tray"
+    label="Keep each player's supply in reach"
+    note="A small tray per player for food, eggs and cards, so your mat stays clear for the birds."
+  />
+
+  <h2>Do the expansions change it?</h2>
+
+  <p>
+    Oceania comes with new player mats, which you need if you play with Oceania's birds and nectar. They change the
+    rewards on the spaces, but you still play birds in five columns per habitat. Our <a href="/games/wingspan/best-expansions/">expansions guide</a> covers what
+    each one adds.
+  </p>
+
+  <p>
+    Related rules: <a href="/games/wingspan/egg-limit-rules/">egg limits</a> (how many eggs each bird can hold) and
+    the <a href="/games/wingspan/fast-setup-guide/">fast setup guide</a>.
+  </p>
 </Article>

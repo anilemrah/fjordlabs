@@ -2,67 +2,157 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
+import GiftPick from "../../../components/GiftPick.astro";
 ---
 
 <Article
   title="Wingspan Bonus Cards Explained: How End-of-Game Scoring Works"
-  description="You keep 1 of 2 bonus cards at setup and score it at game end for birds that match its condition. How scoring works, how to get more, and which ones to keep."
+  description="You keep 1 of 2 bonus cards at setup and score it at game end. How scoring works, how to get more, what every base game bonus card counts, and which to keep."
   game="wingspan"
   gameTitle="Wingspan"
   category="Strategy"
+  product="wingspan-goal-tracker"
   publishDate="2025-05-06"
-  updatedDate="2026-10-08"
+  updatedDate="2026-12-09"
 >
   <p>
-    Bonus cards are dealt at the start of the game and scored at the end. They can
-    swing 5–15 points — enough to decide the winner. Here's how to use them well.
+    Bonus cards are Wingspan's private objectives. You pick one at the start, you may pick up more during the game,
+    and they all score at the very end. A good one quietly steers which birds you play; a bad one can drag you away
+    from a working engine. Here's how they work and what each one in the base game counts.
   </p>
 
-  <KeyTakeaway answer="You keep one bonus card at setup (from two dealt). It scores at game end based on birds in your tableau matching its condition. Don't force a bad bonus — the points from playing good birds usually outweigh chasing a mediocre bonus." />
+  <KeyTakeaway answer="At setup you're dealt 2 bonus cards and keep 1. Some birds let you draw more during the game, such as the Painted Bunting: 'draw 2 new bonus cards and keep 1'. Every bonus card you hold scores at the end of the game for the birds that match it. Pick the one your starting birds already fit, and don't wreck your engine chasing it." />
 
-  <h2>How Bonus Cards Work</h2>
+  <h2>How bonus cards work</h2>
 
   <div class="my-6 space-y-3">
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">1️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>During setup:</strong> You're dealt 2 bonus cards. Keep 1, discard the other face down.</p>
+      <p class="text-sm text-emerald-800">
+        <strong>Setup:</strong> each player gets 2 random bonus cards, 5 bird cards and 5 food. Keep 1 bonus card and
+        discard the other. Keep up to 5 birds, discarding 1 food for each bird you keep. You can look at both at once,
+        so choose them together.
+      </p>
     </div>
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">2️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>During the game:</strong> Your bonus card stays hidden. Play birds that match its condition whenever possible, but don't sacrifice your engine for it.</p>
+      <p class="text-sm text-emerald-800">
+        <strong>During the game:</strong> several birds in the deck give you more bonus cards. The rulebook's example,
+        the Painted Bunting, lets you draw 2 new bonus cards and keep 1. Every bonus card you collect scores.
+      </p>
     </div>
     <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
       <span class="text-lg shrink-0">3️⃣</span>
-      <p class="text-sm text-emerald-800"><strong>End of game:</strong> Reveal your bonus card and score points based on qualifying birds in your tableau.</p>
+      <p class="text-sm text-emerald-800">
+        <strong>End of game:</strong> score every bonus card you hold. The card shows the points: some pay for each
+        bird that qualifies, others pay a set amount once you reach a certain number of birds.
+      </p>
     </div>
   </div>
 
-  <h2>Common Bonus Card Types</h2>
+  <InfoBox type="info" title="The percentage on each card">
+    The small percentage printed on a bonus card tells you roughly what share of the bird deck qualifies for it. A
+    high number means matching birds will turn up often; a low one means you'll need luck or planning.
+  </InfoBox>
+
+  <h2>Every base game bonus card</h2>
+
+  <p>
+    The base game has 26 bonus cards. The appendix groups 20 of them like this:
+  </p>
+
+  <ComparisonTable title="Bonus cards and what they count">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Card</th>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Counts birds that…</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-bark/5"><td class="p-3 font-semibold" colspan="2">🏷️ Name-related</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Photographer</td><td class="p-3">have a colour in their name (red, blue, ruddy, snowy…)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Anatomist</td><td class="p-3">have a body part in their name (bill, breast, crown, tail…); "bellied" and similar forms count</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Cartographer</td><td class="p-3">have a place in their name (American, Carolina, Mountain, Western…)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Historian</td><td class="p-3">are named after a person, with a 's (Cooper's, Steller's, Wilson's…)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3 font-semibold" colspan="2">🥚 Nest and egg</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Wildlife Gardener, Platform Builder, Enclosure Builder, Nest Box Builder</td><td class="p-3">have the nest type on the card: each of the four covers one type (platform, bowl, cavity or ground); star nests count for all four</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Breeding Manager</td><td class="p-3">have at least 4 eggs on them at game end</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Oologist</td><td class="p-3">have at least 1 egg on them at game end</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3 font-semibold" colspan="2">🌲 Habitat</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Forester, Prairie Manager, Wetland Scientist</td><td class="p-3">can live <em>only</em> in that habitat (forest, grassland, wetland)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Ecologist</td><td class="p-3">are in your habitat with the fewest birds (ties are fine)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3 font-semibold" colspan="2">✨ Other</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Bird Counter</td><td class="p-3">have the flocking symbol on their brown power</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Falconer</td><td class="p-3">have the predator symbol on their brown power</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Large Bird Specialist</td><td class="p-3">have a wingspan over 65 cm (exactly 65 doesn't count)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Passerine Specialist</td><td class="p-3">have a wingspan of 30 cm or less (exactly 30 counts)</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Backyard Birder</td><td class="p-3">are worth 0–3 points</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">Visionary Leader</td><td class="p-3">are still in your hand at game end</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>
+    The other six in the base box, Bird Feeder, Fishery Manager, Food Web Expert, Omnivore Expert, Rodentologist and
+    Viticulturalist, are about what birds eat. The card shows which food counts.
+  </p>
+
+  <InfoBox type="tip" title="Wild cards inside the bonus cards">
+    Star nests count as every nest type, so a star-nest bird scores for all four nest bonuses. Flightless birds from
+    the expansions, whose wingspan is printed as a star, count as wild for the wingspan bonuses.
+  </InfoBox>
+
+  <h2>Which bonus card to keep</h2>
 
   <div class="my-6 space-y-4">
     <div class="p-4 bg-white rounded-xl border border-bark/10">
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Habitat-Based</h4>
-      <p class="text-sm text-bark/60">Score for birds in a specific habitat (forest, grassland, or wetland). Easy to work toward since you're already placing birds in habitats.</p>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Match your starting birds</h3>
+      <p class="text-sm text-bark/60">
+        Since you pick birds and bonus card together, look for a card that two or three of your starting birds already
+        satisfy. A head start is worth more than a card that sounds good in theory.
+      </p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Nest-Type</h4>
-      <p class="text-sm text-bark/60">Score for birds with a specific nest type (bowl, cavity, platform, ground, star). Star nests count as wild for this purpose.</p>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Prefer broad conditions</h3>
+      <p class="text-sm text-bark/60">
+        If neither card fits your birds, take the one more birds qualify for. Check the percentage. Nest types, egg
+        counts and Backyard Birder tend to fill up naturally; a single name word or a narrow food is harder.
+      </p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Food-Based</h4>
-      <p class="text-sm text-bark/60">Score for birds that eat a specific food type. These synergize well with your food engine — if you're generating lots of fish, a fish-eater bonus is great.</p>
-    </div>
-    <div class="p-4 bg-white rounded-xl border border-bark/10">
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">Geographic / Anatomist</h4>
-      <p class="text-sm text-bark/60">Score based on wingspan size, geographic region, or set collection. These tend to be harder to maximize but can score big if the right birds show up.</p>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Pick one that fits your plan</h3>
+      <p class="text-sm text-bark/60">
+        Oologist and Breeding Manager suit an egg-heavy grassland game. Ecologist rewards spreading birds across all
+        three habitats. Visionary Leader works if you draw a lot of cards in the wetland and can't play them all
+        anyway.
+      </p>
     </div>
   </div>
 
-  <InfoBox type="tip" title="Choosing Your Bonus Card">
-    Pick the bonus card that aligns with birds you already have in your opening hand. If neither card matches your starting birds, pick the one with the broader condition — it's easier to naturally accumulate matches over 4 rounds.
+  <InfoBox type="warning" title="The bonus card trap">
+    Don't twist your whole game around a bonus card. Playing a weak bird just because it matches can cost you more
+    in lost actions, eggs and food than the card ever pays back. Let the card break ties between birds you'd play
+    anyway.
   </InfoBox>
 
-  <InfoBox type="warning" title="The Bonus Card Trap">
-    Don't twist your entire strategy around a bonus card. A bonus card might score 7 points, but playing suboptimal birds to match it can cost you 10+ points in lost engine efficiency. The bonus is a tiebreaker, not the strategy.
-  </InfoBox>
+  <h2>Bonus cards vs end-of-round goals</h2>
+
+  <p>
+    New players often mix up the two. Bonus cards are yours alone and score once, at the end. End-of-round goals are
+    on the shared goal board, everyone competes for them, and they score at the end of each of the four rounds.
+  </p>
+
+  <GiftPick
+    slug="wingspan-goal-tracker"
+    label="For the round-end goals"
+    note="A 3D-printed tracker that shows the round goals and everyone's results clearly, instead of cubes sliding around the cardboard board."
+  />
+
+  <p>
+    More scoring rules: <a href="/games/wingspan/egg-limit-rules/">how eggs work</a>,
+    <a href="/games/wingspan/how-many-birds-per-habitat/">how many birds per habitat</a>, and the
+    <a href="/games/wingspan/engine-building-guide/">engine-building guide</a>.
+  </p>
 </Article>

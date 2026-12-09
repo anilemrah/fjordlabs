@@ -2,90 +2,211 @@
 import Article from "../../../layouts/Article.astro";
 import KeyTakeaway from "../../../components/KeyTakeaway.astro";
 import InfoBox from "../../../components/InfoBox.astro";
+import ComparisonTable from "../../../components/ComparisonTable.astro";
+import GiftPick from "../../../components/GiftPick.astro";
 ---
 
 <Article
   title="Wingspan Egg Limit Rules: How Many Eggs Can a Bird Hold?"
-  description="The egg capacity rules that trip up beginners and veterans alike."
+  description="Each bird's egg limit is printed on its card, and eggs over the limit are lost. Where you can lay eggs, what star nests do, egg costs, and how eggs score."
   game="wingspan"
   gameTitle="Wingspan"
   category="Rules"
-  product="wingspan-food-tokens"
+  product="wingspan-bird-nest-bowls"
   publishDate="2025-05-06"
+  updatedDate="2026-12-09"
 >
   <p>
-    You're laying eggs in Wingspan and you notice a bird already has eggs on it
-    equal to its egg limit. Can you stack more? What if you have no room
-    anywhere?
+    You take the lay eggs action, count your eggs, and then notice half your birds are already full. Can you stack
+    more on one bird? What happens to the eggs that don't fit? And what's the deal with star nests? Here's how eggs
+    work in Wingspan, straight from the rulebook.
   </p>
 
-  <KeyTakeaway answer="Each bird has an egg limit printed on its card. You cannot place more eggs on a bird than its limit — but you choose which birds receive eggs." />
+  <KeyTakeaway answer="A bird can never hold more eggs than its egg limit, shown by the egg icons on its card. When you lay eggs you can put them on any of your birds in any habitat, several on one bird if it has room. Eggs that don't fit anywhere are lost. Every egg still on your birds at the end is worth 1 point." />
 
-  <h2>How Egg Limits Work</h2>
+  <h2>How egg limits work</h2>
 
   <div class="my-6 grid sm:grid-cols-2 gap-4">
     <div class="p-5 bg-white rounded-xl border border-bark/10">
       <div class="text-2xl mb-2">🥚</div>
-      <h4 class="font-heading font-semibold text-sm text-bark mb-1">The Egg Limit Number</h4>
-      <p class="text-sm text-bark/60">Printed on the bird card (usually 1–6). This is the maximum eggs that bird can hold at any time.</p>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">The limit is on the card</h3>
+      <p class="text-sm text-bark/60">
+        Under the bird's nest icon, on the left of the card, is a row of egg icons. That's its egg limit: the most
+        eggs it can hold at any time. Some birds can hold six.
+      </p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-bark/10">
       <div class="text-2xl mb-2">🎯</div>
-      <h4 class="font-heading font-semibold text-bark mb-1 text-sm">You Choose Placement</h4>
-      <p class="text-sm text-bark/60">When you lay eggs, you pick which birds get them. Spread them out or stack on one bird — your call (up to the limit).</p>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">You choose where they go</h3>
+      <p class="text-sm text-bark/60">
+        Spread them over several birds or put them all on one. Any bird on your mat counts, not just grassland
+        birds, as long as it has room.
+      </p>
+    </div>
+    <div class="p-5 bg-white rounded-xl border border-bark/10">
+      <div class="text-2xl mb-2">🎨</div>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Egg colour doesn't matter</h3>
+      <p class="text-sm text-bark/60">
+        The coloured eggs are just for looks. Any egg goes on any bird, and there's no limit to the egg supply. If you
+        run out, use a stand-in.
+      </p>
+    </div>
+    <div class="p-5 bg-white rounded-xl border border-bark/10">
+      <div class="text-2xl mb-2">📌</div>
+      <h3 class="font-heading font-semibold text-sm text-bark mb-1">Eggs stay put</h3>
+      <p class="text-sm text-bark/60">
+        An egg stays on its bird for the rest of the game, across rounds, unless you spend or discard it.
+      </p>
     </div>
   </div>
 
-  <InfoBox type="rule">
-    When laying eggs, if all your birds are at their egg limit, you simply can't lay more. You don't lose the eggs — you just can't place them.
+  <InfoBox type="rule" title="Eggs that don't fit are lost">
+    If the lay eggs action gives you more eggs than you have room for, the extra eggs go back to the supply. You
+    can't save them for later.
   </InfoBox>
 
-  <h2>Why Egg Limits Matter Strategically</h2>
+  <h2>How many eggs you lay</h2>
+
+  <p>
+    The lay eggs action lives in the grassland row. Put your action cube on the leftmost space not covered by a bird
+    and lay that many eggs. Then activate your grassland birds' brown powers from right to left.
+  </p>
+
+  <ComparisonTable title="Lay eggs action (base game mat)">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Birds in your grassland</th>
+          <th class="text-center p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Eggs laid</th>
+          <th class="text-left p-3 bg-bark/[0.02] font-heading font-semibold text-bark/70">Bonus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-bark/5"><td class="p-3">0</td><td class="p-3 text-center">2</td><td class="p-3 text-bark/50">None</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">1</td><td class="p-3 text-center">2</td><td class="p-3 text-bark/50">May pay 1 food for 1 more egg</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">2</td><td class="p-3 text-center">3</td><td class="p-3 text-bark/50">None</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">3</td><td class="p-3 text-center">3</td><td class="p-3 text-bark/50">May pay 1 food for 1 more egg</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">4</td><td class="p-3 text-center">4</td><td class="p-3 text-bark/50">None</td></tr>
+        <tr class="border-t border-bark/5"><td class="p-3">5</td><td class="p-3 text-center">4</td><td class="p-3 text-bark/50">May pay 1 food for 1 more egg</td></tr>
+      </tbody>
+    </table>
+  </ComparisonTable>
+
+  <p>
+    Birds can lay eggs too. Some brown powers lay eggs when you take the grassland action, and some pink powers lay
+    an egg when another player does. The same egg limits apply. Our guide to <a
+    href="/games/wingspan/pink-power-round-end/">pink powers</a> explains when those trigger.
+  </p>
+
+  <h2>What eggs are for</h2>
 
   <div class="my-6 space-y-3">
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
-        <span class="text-lg">📊</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">End-of-Round Goals</h4>
+        <span class="text-lg">💰</span>
+        <h3 class="font-heading font-semibold text-sm text-bark">Paying for birds</h3>
       </div>
-      <p class="text-sm text-bark/60">Several round goals count eggs in specific habitats. High egg-limit birds in the right habitat = easy points.</p>
+      <p class="text-sm text-bark/60">
+        Birds in columns 2 and 3 cost 1 egg each, and birds in columns 4 and 5 cost 2, on top of their food. You can
+        take the eggs from any of your birds. The full table is in <a
+        href="/games/wingspan/how-many-birds-per-habitat/">how many birds per habitat</a>.
+      </p>
+    </div>
+    <div class="p-4 bg-white rounded-xl border border-bark/10">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-lg">🃏</span>
+        <h3 class="font-heading font-semibold text-sm text-bark">Drawing extra cards</h3>
+      </div>
+      <p class="text-sm text-bark/60">
+        Some wetland spaces let you discard 1 egg from any bird to draw 1 more card.
+      </p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
         <span class="text-lg">🏆</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">Each Egg = 1 Point</h4>
+        <h3 class="font-heading font-semibold text-sm text-bark">Points at the end</h3>
       </div>
-      <p class="text-sm text-bark/60">At game end, every egg on every bird is worth 1 VP. Birds with high egg limits are point multipliers.</p>
+      <p class="text-sm text-bark/60">
+        Every egg on your birds when the game ends is worth 1 point. Two bonus cards care about eggs too: the
+        Oologist scores birds with at least 1 egg, and the Breeding Manager scores birds with at least 4.
+      </p>
     </div>
     <div class="p-4 bg-white rounded-xl border border-bark/10">
       <div class="flex items-center gap-2 mb-1">
-        <span class="text-lg">💰</span>
-        <h4 class="font-heading font-semibold text-sm text-bark">Eggs as Currency</h4>
+        <span class="text-lg">📊</span>
+        <h3 class="font-heading font-semibold text-sm text-bark">End-of-round goals</h3>
       </div>
-      <p class="text-sm text-bark/60">Playing a bird costs eggs (based on its column position). High egg-limit birds are also your egg bank for future plays.</p>
+      <p class="text-sm text-bark/60">
+        Several base game goals count eggs: eggs in one habitat, eggs on birds with one nest type, birds of one nest
+        type with at least 1 egg, and sets of one egg in each habitat. A few eggs in the right place can win a goal.
+      </p>
     </div>
   </div>
 
-  <InfoBox type="tip" title="The Star-Nest Power">
-    Some birds have a "star nest" that can hold any type of egg. These birds are especially flexible — look for them when drafting.
+  <GiftPick
+    slug="wingspan-bird-nest-bowls"
+    label="For the egg supply"
+    note="Bowls shaped like birds' nests that hold the eggs and food in the middle of the table, so nobody digs through the box tray."
+  />
+
+  <h2>Nest types and star nests</h2>
+
+  <p>
+    Each bird has a nest icon above its egg limit: platform, bowl, cavity or ground. The nest type doesn't change how
+    many eggs a bird holds. It matters for goals and bonus cards that count birds or eggs by nest type.
+  </p>
+
+  <InfoBox type="tip" title="Star nests are wild">
+    A star nest isn't a fifth kind of egg or a bigger nest. It's a wild nest type: these birds build unusual nests, so
+    they count as any nest type for goals and bonus cards. One star-nest bird counts toward the Wildlife Gardener,
+    Platform Builder, Enclosure Builder and Nest Box Builder bonuses all at once.
   </InfoBox>
 
-  <h2>Egg Limit Edge Cases</h2>
+  <h2>Egg limit questions</h2>
 
   <div class="my-6 space-y-3">
     <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
       <span class="text-lg shrink-0">❓</span>
       <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Can I lay eggs if all birds are full?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1">You still take the lay eggs action (it might trigger brown powers), but you can't physically place eggs beyond the limits.</p>
+        <h3 class="font-heading font-semibold text-sm text-blue-800">"Can I lay eggs if all my birds are full?"</h3>
+        <p class="text-sm text-blue-700/70 mt-1">
+          You can still take the action, and your grassland brown powers still activate afterwards. The eggs
+          themselves are lost because there's nowhere to put them.
+        </p>
       </div>
     </div>
     <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
       <span class="text-lg shrink-0">❓</span>
       <div>
-        <h4 class="font-heading font-semibold text-sm text-blue-800">"Do eggs carry over between rounds?"</h4>
-        <p class="text-sm text-blue-700/70 mt-1">Yes — eggs stay on birds for the entire game. They're only removed when spent to play new birds.</p>
+        <h3 class="font-heading font-semibold text-sm text-blue-800">"Can I put eggs on birds outside the grassland?"</h3>
+        <p class="text-sm text-blue-700/70 mt-1">
+          Yes. The grassland is where you take the action, but the eggs can go on any of your birds, in any habitat.
+        </p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h3 class="font-heading font-semibold text-sm text-blue-800">"Do eggs carry over between rounds?"</h3>
+        <p class="text-sm text-blue-700/70 mt-1">
+          Yes. Nothing at the end of a round removes eggs. They leave a bird only when you spend or discard them.
+        </p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+      <span class="text-lg shrink-0">❓</span>
+      <div>
+        <h3 class="font-heading font-semibold text-sm text-blue-800">"Why does this tiny bird hold more eggs than that big one?"</h3>
+        <p class="text-sm text-blue-700/70 mt-1">
+          Egg limits are based on how many eggs the real bird lays, scaled down for the game. The designer notes that
+          a bird with a limit of 6 might really lay 15 or more eggs a year.
+        </p>
       </div>
     </div>
   </div>
+
+  <p>
+    Next: how <a href="/games/wingspan/bonus-cards-explained/">bonus cards</a> score, or the
+    <a href="/games/wingspan/engine-building-guide/">engine-building guide</a> for building an egg engine.
+  </p>
 </Article>
